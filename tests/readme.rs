@@ -2,16 +2,26 @@
 
 mod common;
 
+use http_client_rate_limits_for_rust_laravel::HttpClientRateLimitsServiceProvider;
 use laravel::http::client;
 use laravel::testing::prelude::*;
 use plausible_for_rust_laravel::data::MetricValue;
 use plausible_for_rust_laravel::enums::{Metric, Property};
-use plausible_for_rust_laravel::plausible;
+use plausible_for_rust_laravel::{PlausibleServiceProvider, plausible};
 use serde_json::json;
 
+/// The README's setup: both providers, the rate limits on (their default).
 fn create() -> Application {
-    common::configure()
-        .with_envs([("PLAUSIBLE_SITE", "example.com"), ("PLAUSIBLE_TRACKING_QUEUE", "false")])
+    testing_for_rust_laravel::app::configure(common::DIR, PlausibleServiceProvider)
+        .with_providers(|providers| {
+            providers.add(HttpClientRateLimitsServiceProvider); // the API rate limits run on it
+        })
+        .with_envs([
+            ("PLAUSIBLE_URL", "https://plausible.test"),
+            ("PLAUSIBLE_API_KEY", "test-api-key"),
+            ("PLAUSIBLE_SITE", "example.com"),
+            ("PLAUSIBLE_TRACKING_QUEUE", "false"),
+        ])
         .create()
 }
 
