@@ -424,6 +424,16 @@ impl fmt::Display for Flag {
     }
 }
 
+/// Today in the application's time zone (the PHP `today()`, which Carbon takes in `app.timezone`).
+///
+/// # Panics
+///
+/// Outside a running application, as `laravel::now()` does.
+pub(crate) fn today() -> Date {
+    let zone = PlausibleConfig::current().time_zone().unwrap_or(TimeZone::UTC);
+    laravel::now().with_time_zone(zone).date()
+}
+
 #[cfg(test)]
 mod tests {
     use serde_json::{Value, json};
@@ -517,14 +527,4 @@ mod tests {
         assert_eq!(Blankable(Some(Flag(true))).to_string(), "true");
         assert_eq!(Blankable::<Flag>(None).to_string(), "");
     }
-}
-
-/// Today in the application's time zone (the PHP `today()`, which Carbon takes in `app.timezone`).
-///
-/// # Panics
-///
-/// Outside a running application, as `laravel::now()` does.
-pub(crate) fn today() -> Date {
-    let zone = PlausibleConfig::current().time_zone().unwrap_or(TimeZone::UTC);
-    laravel::now().with_time_zone(zone).date()
 }
