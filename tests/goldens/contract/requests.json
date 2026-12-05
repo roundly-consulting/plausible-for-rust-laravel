@@ -1,0 +1,955 @@
+{
+    "stats.realtime": [
+        {
+            "method": "GET",
+            "url": "https://plausible.test/api/v1/stats/realtime/visitors?site_id=example.com",
+            "headers": {
+                "Authorization": "Bearer test-api-key"
+            },
+            "body": null
+        }
+    ],
+    "stats.aggregate.defaults": [
+        {
+            "method": "GET",
+            "url": "https://plausible.test/api/v1/stats/aggregate?site_id=example.com&metrics=visitors&period=30d",
+            "headers": {
+                "Authorization": "Bearer test-api-key"
+            },
+            "body": null
+        }
+    ],
+    "stats.aggregate.full": [
+        {
+            "method": "GET",
+            "url": "https://plausible.test/api/v1/stats/aggregate?site_id=example.com&metrics=visitors%2Cpageviews%2Cbounce_rate&period=custom&compare=previous_period&filters=event%3Apage%3D%3D%2Fblog%3Bvisit%3Abrowser%3D%3DChrome%7CFirefox&date=2026-01-01%2C2026-01-31",
+            "headers": {
+                "Authorization": "Bearer test-api-key"
+            },
+            "body": null
+        }
+    ],
+    "stats.aggregate.year": [
+        {
+            "method": "GET",
+            "url": "https://plausible.test/api/v1/stats/aggregate?site_id=example.com&metrics=visitors&period=custom&date=2026-01-01%2C2026-03-15",
+            "headers": {
+                "Authorization": "Bearer test-api-key"
+            },
+            "body": null
+        }
+    ],
+    "stats.aggregate.month_anchor": [
+        {
+            "method": "GET",
+            "url": "https://plausible.test/api/v1/stats/aggregate?site_id=example.com&metrics=visitors&period=month&date=2024-01-01",
+            "headers": {
+                "Authorization": "Bearer test-api-key"
+            },
+            "body": null
+        }
+    ],
+    "stats.aggregate.open_custom": [
+        {
+            "method": "GET",
+            "url": "https://plausible.test/api/v1/stats/aggregate?site_id=example.com&metrics=visitors&period=custom&date=2026-02-01%2C2026-03-15",
+            "headers": {
+                "Authorization": "Bearer test-api-key"
+            },
+            "body": null
+        }
+    ],
+    "stats.aggregate.custom_without_dates": [
+        {
+            "method": "GET",
+            "url": "https://plausible.test/api/v1/stats/aggregate?site_id=example.com&metrics=visitors&period=custom",
+            "headers": {
+                "Authorization": "Bearer test-api-key"
+            },
+            "body": null
+        }
+    ],
+    "stats.aggregate.spaces": [
+        {
+            "method": "GET",
+            "url": "https://plausible.test/api/v1/stats/aggregate?site_id=ex%20ample.com&metrics=visitors&period=30d&filters=event%3Aprops%3Aplan%3D%3Da%20b~c%2Ad%26e%3Df%2Bg",
+            "headers": {
+                "Authorization": "Bearer test-api-key"
+            },
+            "body": null
+        }
+    ],
+    "stats.timeseries.defaults": [
+        {
+            "method": "GET",
+            "url": "https://plausible.test/api/v1/stats/timeseries?site_id=example.com&metrics=visitors&period=30d&interval=date",
+            "headers": {
+                "Authorization": "Bearer test-api-key"
+            },
+            "body": null
+        }
+    ],
+    "stats.timeseries.month": [
+        {
+            "method": "GET",
+            "url": "https://plausible.test/api/v1/stats/timeseries?site_id=example.com&metrics=visitors%2Cpageviews&period=6mo&interval=month&filters=visit%3Acountry%3D%3DSK",
+            "headers": {
+                "Authorization": "Bearer test-api-key"
+            },
+            "body": null
+        }
+    ],
+    "stats.timeseries.day_alias": [
+        {
+            "method": "GET",
+            "url": "https://plausible.test/api/v1/stats/timeseries?site_id=example.com&metrics=visitors&period=custom&interval=day&date=2026-01-01%2C2026-03-15",
+            "headers": {
+                "Authorization": "Bearer test-api-key"
+            },
+            "body": null
+        }
+    ],
+    "stats.breakdown.defaults": [
+        {
+            "method": "GET",
+            "url": "https://plausible.test/api/v1/stats/breakdown?site_id=example.com&metrics=visitors&period=30d&interval=date&property=visit%3Asource&limit=100&page=1",
+            "headers": {
+                "Authorization": "Bearer test-api-key"
+            },
+            "body": null
+        }
+    ],
+    "stats.breakdown.custom": [
+        {
+            "method": "GET",
+            "url": "https://plausible.test/api/v1/stats/breakdown?site_id=example.com&metrics=visitors%2Cconversion_rate&period=7d&interval=date&property=event%3Aprops%3Aplan&limit=50&page=3&filters=event%3Agoal%3D%3DSignup",
+            "headers": {
+                "Authorization": "Bearer test-api-key"
+            },
+            "body": null
+        }
+    ],
+    "stats.query.minimal": [
+        {
+            "method": "POST",
+            "url": "https://plausible.test/api/v2/query",
+            "headers": {
+                "Authorization": "Bearer test-api-key"
+            },
+            "body": {
+                "site_id": "example.com",
+                "metrics": [
+                    "visitors"
+                ],
+                "date_range": "30d"
+            }
+        }
+    ],
+    "stats.query.full": [
+        {
+            "method": "POST",
+            "url": "https://plausible.test/api/v2/query",
+            "headers": {
+                "Authorization": "Bearer test-api-key"
+            },
+            "body": {
+                "site_id": "example.com",
+                "metrics": [
+                    "visitors",
+                    "bounce_rate"
+                ],
+                "date_range": [
+                    "2026-01-01",
+                    "2026-01-31"
+                ],
+                "dimensions": [
+                    "event:page",
+                    "event:props:plan"
+                ],
+                "filters": [
+                    [
+                        "is",
+                        "visit:browser",
+                        [
+                            "Chrome"
+                        ]
+                    ],
+                    [
+                        "or",
+                        [
+                            [
+                                "is",
+                                "visit:os",
+                                [
+                                    "Linux"
+                                ]
+                            ],
+                            [
+                                "contains",
+                                "event:page",
+                                [
+                                    "/blog"
+                                ]
+                            ]
+                        ]
+                    ]
+                ],
+                "order_by": [
+                    [
+                        "visitors",
+                        "desc"
+                    ],
+                    [
+                        "event:page",
+                        "asc"
+                    ]
+                ],
+                "include": {
+                    "imports": true,
+                    "total_rows": true
+                },
+                "pagination": {
+                    "limit": 50,
+                    "offset": 100
+                }
+            }
+        }
+    ],
+    "stats.query.period": [
+        {
+            "method": "POST",
+            "url": "https://plausible.test/api/v2/query",
+            "headers": {
+                "Authorization": "Bearer test-api-key"
+            },
+            "body": {
+                "site_id": "example.com",
+                "metrics": [
+                    "visits"
+                ],
+                "date_range": "all"
+            }
+        }
+    ],
+    "stats.query.offset_only": [
+        {
+            "method": "POST",
+            "url": "https://plausible.test/api/v2/query",
+            "headers": {
+                "Authorization": "Bearer test-api-key"
+            },
+            "body": {
+                "site_id": "example.com",
+                "metrics": [
+                    "visitors"
+                ],
+                "date_range": "7d",
+                "pagination": {
+                    "offset": 20
+                }
+            }
+        }
+    ],
+    "fluent.where_or": [
+        {
+            "method": "POST",
+            "url": "https://plausible.test/api/v2/query",
+            "headers": {
+                "Authorization": "Bearer test-api-key"
+            },
+            "body": {
+                "site_id": "example.com",
+                "metrics": [
+                    "visitors",
+                    "pageviews"
+                ],
+                "date_range": "7d",
+                "dimensions": [
+                    "time:day",
+                    "visit:source"
+                ],
+                "filters": [
+                    [
+                        "or",
+                        [
+                            [
+                                "is",
+                                "visit:browser",
+                                [
+                                    "Chrome"
+                                ]
+                            ],
+                            [
+                                "is",
+                                "visit:browser",
+                                [
+                                    "Firefox",
+                                    "Safari"
+                                ]
+                            ],
+                            [
+                                "is",
+                                "visit:os",
+                                [
+                                    "Linux"
+                                ]
+                            ]
+                        ]
+                    ],
+                    [
+                        "contains",
+                        "event:page",
+                        [
+                            "/blog"
+                        ]
+                    ],
+                    [
+                        "is_not",
+                        "visit:country",
+                        [
+                            "US"
+                        ]
+                    ]
+                ],
+                "order_by": [
+                    [
+                        "visitors",
+                        "desc"
+                    ]
+                ],
+                "include": {
+                    "time_labels": true
+                },
+                "pagination": {
+                    "limit": 100,
+                    "offset": 100
+                }
+            }
+        }
+    ],
+    "fluent.or_first": [
+        {
+            "method": "POST",
+            "url": "https://plausible.test/api/v2/query",
+            "headers": {
+                "Authorization": "Bearer test-api-key"
+            },
+            "body": {
+                "site_id": "example.com",
+                "metrics": [
+                    "visitors"
+                ],
+                "date_range": "30d",
+                "filters": [
+                    [
+                        "is",
+                        "visit:browser",
+                        [
+                            "Chrome"
+                        ]
+                    ]
+                ]
+            }
+        }
+    ],
+    "fluent.since": [
+        {
+            "method": "GET",
+            "url": "https://plausible.test/api/v1/stats/aggregate?site_id=example.com&metrics=visitors&period=custom&date=2026-03-01%2C2026-03-15",
+            "headers": {
+                "Authorization": "Bearer test-api-key"
+            },
+            "body": null
+        }
+    ],
+    "fluent.since_run": [
+        {
+            "method": "POST",
+            "url": "https://plausible.test/api/v2/query",
+            "headers": {
+                "Authorization": "Bearer test-api-key"
+            },
+            "body": {
+                "site_id": "example.com",
+                "metrics": [
+                    "visitors"
+                ],
+                "date_range": [
+                    "2026-03-01",
+                    "2026-03-15"
+                ]
+            }
+        }
+    ],
+    "fluent.yesterday_run": [
+        {
+            "method": "POST",
+            "url": "https://plausible.test/api/v2/query",
+            "headers": {
+                "Authorization": "Bearer test-api-key"
+            },
+            "body": {
+                "site_id": "example.com",
+                "metrics": [
+                    "visitors"
+                ],
+                "date_range": [
+                    "2026-03-14",
+                    "2026-03-14"
+                ]
+            }
+        }
+    ],
+    "fluent.last_month": [
+        {
+            "method": "GET",
+            "url": "https://plausible.test/api/v1/stats/timeseries?site_id=example.com&metrics=visitors&period=custom&interval=date&date=2026-02-01%2C2026-02-28",
+            "headers": {
+                "Authorization": "Bearer test-api-key"
+            },
+            "body": null
+        }
+    ],
+    "fluent.this_year": [
+        {
+            "method": "GET",
+            "url": "https://plausible.test/api/v1/stats/aggregate?site_id=example.com&metrics=visitors&period=custom&date=2026-01-01%2C2026-03-15",
+            "headers": {
+                "Authorization": "Bearer test-api-key"
+            },
+            "body": null
+        }
+    ],
+    "fluent.this_year_run": [
+        {
+            "method": "POST",
+            "url": "https://plausible.test/api/v2/query",
+            "headers": {
+                "Authorization": "Bearer test-api-key"
+            },
+            "body": {
+                "site_id": "example.com",
+                "metrics": [
+                    "visitors"
+                ],
+                "date_range": "year"
+            }
+        }
+    ],
+    "fluent.all_time_run": [
+        {
+            "method": "POST",
+            "url": "https://plausible.test/api/v2/query",
+            "headers": {
+                "Authorization": "Bearer test-api-key"
+            },
+            "body": {
+                "site_id": "example.com",
+                "metrics": [
+                    "visitors"
+                ],
+                "date_range": "all"
+            }
+        }
+    ],
+    "fluent.today": [
+        {
+            "method": "GET",
+            "url": "https://plausible.test/api/v1/stats/aggregate?site_id=example.com&metrics=visitors&period=day&compare=previous_period",
+            "headers": {
+                "Authorization": "Bearer test-api-key"
+            },
+            "body": null
+        }
+    ],
+    "fluent.shortcuts": [
+        {
+            "method": "GET",
+            "url": "https://plausible.test/api/v1/stats/aggregate?site_id=example.com&metrics=visitors&period=30d",
+            "headers": {
+                "Authorization": "Bearer test-api-key"
+            },
+            "body": null
+        },
+        {
+            "method": "GET",
+            "url": "https://plausible.test/api/v1/stats/aggregate?site_id=example.com&metrics=visitors&period=6mo",
+            "headers": {
+                "Authorization": "Bearer test-api-key"
+            },
+            "body": null
+        },
+        {
+            "method": "GET",
+            "url": "https://plausible.test/api/v1/stats/aggregate?site_id=example.com&metrics=visitors&period=12mo",
+            "headers": {
+                "Authorization": "Bearer test-api-key"
+            },
+            "body": null
+        },
+        {
+            "method": "GET",
+            "url": "https://plausible.test/api/v1/stats/aggregate?site_id=example.com&metrics=visitors&period=month",
+            "headers": {
+                "Authorization": "Bearer test-api-key"
+            },
+            "body": null
+        }
+    ],
+    "fluent.custom_without_dates_run": [
+        {
+            "method": "POST",
+            "url": "https://plausible.test/api/v2/query",
+            "headers": {
+                "Authorization": "Bearer test-api-key"
+            },
+            "body": {
+                "site_id": "example.com",
+                "metrics": [
+                    "visitors"
+                ],
+                "date_range": "30d"
+            }
+        }
+    ],
+    "fluent.per_page_run": [
+        {
+            "method": "POST",
+            "url": "https://plausible.test/api/v2/query",
+            "headers": {
+                "Authorization": "Bearer test-api-key"
+            },
+            "body": {
+                "site_id": "example.com",
+                "metrics": [
+                    "visitors"
+                ],
+                "date_range": "30d",
+                "pagination": {
+                    "limit": 25
+                }
+            }
+        }
+    ],
+    "fluent.period_clears_range": [
+        {
+            "method": "GET",
+            "url": "https://plausible.test/api/v1/stats/aggregate?site_id=example.com&metrics=visitors&period=30d",
+            "headers": {
+                "Authorization": "Bearer test-api-key"
+            },
+            "body": null
+        }
+    ],
+    "fluent.custom_keeps_range": [
+        {
+            "method": "GET",
+            "url": "https://plausible.test/api/v1/stats/timeseries?site_id=example.com&metrics=visitors&period=custom&interval=date&date=2026-01-01%2C2026-01-31",
+            "headers": {
+                "Authorization": "Bearer test-api-key"
+            },
+            "body": null
+        }
+    ],
+    "fluent.breakdown": [
+        {
+            "method": "GET",
+            "url": "https://plausible.test/api/v1/stats/breakdown?site_id=example.com&metrics=visitors&period=30d&interval=month&property=visit%3Acountry&limit=10&page=2&filters=visit%3Adevice%3D%3DMobile",
+            "headers": {
+                "Authorization": "Bearer test-api-key"
+            },
+            "body": null
+        }
+    ],
+    "fluent.breakdown_property_argument": [
+        {
+            "method": "GET",
+            "url": "https://plausible.test/api/v1/stats/breakdown?site_id=example.com&metrics=visitors&period=30d&interval=date&property=visit%3Abrowser&limit=100&page=1",
+            "headers": {
+                "Authorization": "Bearer test-api-key"
+            },
+            "body": null
+        }
+    ],
+    "fluent.realtime": [
+        {
+            "method": "GET",
+            "url": "https://plausible.test/api/v1/stats/realtime/visitors?site_id=example.com",
+            "headers": {
+                "Authorization": "Bearer test-api-key"
+            },
+            "body": null
+        }
+    ],
+    "fluent.default_site": [
+        {
+            "method": "GET",
+            "url": "https://plausible.test/api/v1/stats/aggregate?site_id=default.test&metrics=visitors&period=30d",
+            "headers": {
+                "Authorization": "Bearer test-api-key"
+            },
+            "body": null
+        }
+    ],
+    "events.pageview": [
+        {
+            "method": "POST",
+            "url": "https://plausible.test/api/event",
+            "headers": {
+                "User-Agent": "Mozilla/5.0 (X11; Linux x86_64)",
+                "X-Forwarded-For": "203.0.113.7"
+            },
+            "body": {
+                "domain": "example.com",
+                "name": "pageview",
+                "url": "https://example.com/blog"
+            }
+        }
+    ],
+    "events.full": [
+        {
+            "method": "POST",
+            "url": "https://plausible.test/api/event",
+            "headers": {
+                "User-Agent": "Agent/1.0",
+                "X-Forwarded-For": "2001:db8::1"
+            },
+            "body": {
+                "domain": "example.com",
+                "name": "Signup",
+                "url": "https://example.com/signup?plan=pro",
+                "referrer": "https://news.example.org/",
+                "props": {
+                    "plan": "pro",
+                    "seats": 3,
+                    "trial": true,
+                    "path": "/a/b",
+                    "name": "Žltá ľalia"
+                },
+                "revenue": {
+                    "currency": "EUR",
+                    "amount": "12.99"
+                },
+                "interactive": false
+            }
+        }
+    ],
+    "events.event_helper": [
+        {
+            "method": "POST",
+            "url": "https://plausible.test/api/event",
+            "headers": {
+                "User-Agent": "Agent/1.0",
+                "X-Forwarded-For": "198.51.100.2"
+            },
+            "body": {
+                "domain": "default.test",
+                "name": "Purchase",
+                "url": "https://default.test/checkout",
+                "referrer": "https://ref.test/",
+                "props": {
+                    "order": "A-1"
+                },
+                "revenue": {
+                    "currency": "JPY",
+                    "amount": "1000"
+                }
+            }
+        }
+    ],
+    "events.revenue_exponents": [
+        {
+            "method": "POST",
+            "url": "https://plausible.test/api/event",
+            "headers": {
+                "User-Agent": "A",
+                "X-Forwarded-For": "1.1.1.1"
+            },
+            "body": {
+                "domain": "example.com",
+                "name": "Paid",
+                "url": "https://example.com/",
+                "revenue": {
+                    "currency": "BHD",
+                    "amount": "1.500"
+                }
+            }
+        },
+        {
+            "method": "POST",
+            "url": "https://plausible.test/api/event",
+            "headers": {
+                "User-Agent": "A",
+                "X-Forwarded-For": "1.1.1.1"
+            },
+            "body": {
+                "domain": "example.com",
+                "name": "Paid",
+                "url": "https://example.com/",
+                "revenue": {
+                    "currency": "USD",
+                    "amount": "-3.00"
+                }
+            }
+        },
+        {
+            "method": "POST",
+            "url": "https://plausible.test/api/event",
+            "headers": {
+                "User-Agent": "A",
+                "X-Forwarded-For": "1.1.1.1"
+            },
+            "body": {
+                "domain": "example.com",
+                "name": "Paid",
+                "url": "https://example.com/",
+                "revenue": {
+                    "currency": "EUR",
+                    "amount": "0.10"
+                }
+            }
+        }
+    ],
+    "events.capture_many": [
+        {
+            "method": "POST",
+            "url": "https://plausible.test/api/event",
+            "headers": {
+                "User-Agent": "A",
+                "X-Forwarded-For": "10.0.0.1"
+            },
+            "body": {
+                "domain": "a.test",
+                "name": "pageview",
+                "url": "https://a.test/"
+            }
+        },
+        {
+            "method": "POST",
+            "url": "https://plausible.test/api/event",
+            "headers": {
+                "User-Agent": "A",
+                "X-Forwarded-For": "10.0.0.1"
+            },
+            "body": {
+                "domain": "b.test",
+                "name": "Click",
+                "url": "https://b.test/x"
+            }
+        }
+    ],
+    "sites.create": [
+        {
+            "method": "POST",
+            "url": "https://plausible.test/api/v1/sites",
+            "headers": {
+                "Authorization": "Bearer test-api-key"
+            },
+            "body": {
+                "domain": "new.example.com",
+                "timezone": "Europe/Bratislava"
+            }
+        }
+    ],
+    "sites.create_default_timezone": [
+        {
+            "method": "POST",
+            "url": "https://plausible.test/api/v1/sites",
+            "headers": {
+                "Authorization": "Bearer test-api-key"
+            },
+            "body": {
+                "domain": "new.example.com",
+                "timezone": "Etc/UTC"
+            }
+        }
+    ],
+    "sites.delete": [
+        {
+            "method": "DELETE",
+            "url": "https://plausible.test/api/v1/sites/example.com%2Fblog",
+            "headers": {
+                "Authorization": "Bearer test-api-key"
+            },
+            "body": null
+        }
+    ],
+    "sites.get": [
+        {
+            "method": "GET",
+            "url": "https://plausible.test/api/v1/sites/example.com",
+            "headers": {
+                "Authorization": "Bearer test-api-key"
+            },
+            "body": null
+        }
+    ],
+    "sites.get_dot_segments": [
+        {
+            "method": "GET",
+            "url": "https://plausible.test/api/v1/sites/%2E%2E",
+            "headers": {
+                "Authorization": "Bearer test-api-key"
+            },
+            "body": null
+        },
+        {
+            "method": "GET",
+            "url": "https://plausible.test/api/v1/sites/%2E",
+            "headers": {
+                "Authorization": "Bearer test-api-key"
+            },
+            "body": null
+        },
+        {
+            "method": "GET",
+            "url": "https://plausible.test/api/v1/sites/a%3Fb%23c%20d",
+            "headers": {
+                "Authorization": "Bearer test-api-key"
+            },
+            "body": null
+        }
+    ],
+    "sites.update": [
+        {
+            "method": "PUT",
+            "url": "https://plausible.test/api/v1/sites/old.example.com",
+            "headers": {
+                "Authorization": "Bearer test-api-key"
+            },
+            "body": {
+                "domain": "new.example.com"
+            }
+        }
+    ],
+    "goals.create_event": [
+        {
+            "method": "PUT",
+            "url": "https://plausible.test/api/v1/sites/goals",
+            "headers": {
+                "Authorization": "Bearer test-api-key"
+            },
+            "body": {
+                "site_id": "example.com",
+                "goal_type": "event",
+                "event_name": "Signup"
+            }
+        }
+    ],
+    "goals.create_page": [
+        {
+            "method": "PUT",
+            "url": "https://plausible.test/api/v1/sites/goals",
+            "headers": {
+                "Authorization": "Bearer test-api-key"
+            },
+            "body": {
+                "site_id": "example.com",
+                "goal_type": "page",
+                "page_path": "/pricing"
+            }
+        }
+    ],
+    "goals.create_raw": [
+        {
+            "method": "PUT",
+            "url": "https://plausible.test/api/v1/sites/goals",
+            "headers": {
+                "Authorization": "Bearer test-api-key"
+            },
+            "body": {
+                "site_id": "example.com",
+                "goal_type": "event",
+                "event_name": "Signup",
+                "page_path": "/x"
+            }
+        }
+    ],
+    "goals.delete": [
+        {
+            "method": "DELETE",
+            "url": "https://plausible.test/api/v1/sites/goals/42",
+            "headers": {
+                "Authorization": "Bearer test-api-key"
+            },
+            "body": {
+                "site_id": "example.com"
+            }
+        },
+        {
+            "method": "DELETE",
+            "url": "https://plausible.test/api/v1/sites/goals/a%2Fb%3Fc",
+            "headers": {
+                "Authorization": "Bearer test-api-key"
+            },
+            "body": {
+                "site_id": "example.com"
+            }
+        }
+    ],
+    "shared_links.create": [
+        {
+            "method": "PUT",
+            "url": "https://plausible.test/api/v1/sites/shared-links",
+            "headers": {
+                "Authorization": "Bearer test-api-key"
+            },
+            "body": {
+                "site_id": "example.com",
+                "name": "Public dashboard"
+            }
+        }
+    ],
+    "sites.list": [
+        {
+            "method": "GET",
+            "url": "https://plausible.test/api/v1/sites",
+            "headers": {
+                "Authorization": "Bearer test-api-key"
+            },
+            "body": null
+        },
+        {
+            "method": "GET",
+            "url": "https://plausible.test/api/v1/sites?after=cursor-1",
+            "headers": {
+                "Authorization": "Bearer test-api-key"
+            },
+            "body": null
+        },
+        {
+            "method": "GET",
+            "url": "https://plausible.test/api/v1/sites?after=cursor-2",
+            "headers": {
+                "Authorization": "Bearer test-api-key"
+            },
+            "body": null
+        }
+    ],
+    "goals.list": [
+        {
+            "method": "GET",
+            "url": "https://plausible.test/api/v1/sites/goals?site_id=example.com",
+            "headers": {
+                "Authorization": "Bearer test-api-key"
+            },
+            "body": null
+        },
+        {
+            "method": "GET",
+            "url": "https://plausible.test/api/v1/sites/goals?site_id=example.com&after=cursor-1",
+            "headers": {
+                "Authorization": "Bearer test-api-key"
+            },
+            "body": null
+        },
+        {
+            "method": "GET",
+            "url": "https://plausible.test/api/v1/sites/goals?site_id=example.com&after=cursor-2",
+            "headers": {
+                "Authorization": "Bearer test-api-key"
+            },
+            "body": null
+        }
+    ]
+}

@@ -1,7 +1,19 @@
 # Changelog
 
-All notable changes to `package-template-for-rust-laravel` are documented in this file. The format follows
+All notable changes to `plausible-for-rust-laravel` are documented in this file. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
+
+- The Stats API: realtime visitors, aggregates, timeseries and breakdowns (v1) and queries (v2),
+  typed results, and a fluent query builder with period shortcuts, `where`/`or_where` filters,
+  breakdown cursors and caching.
+- The Events API: pageviews and custom events with props and revenue (via money), captured at
+  once, queued, or as a `plausible:capture` batch.
+- The Sites API: sites, goals and shared links, with cursor pagination.
+- Client-side rate limits per surface (http-client-rate-limits), retries, a timeout that covers
+  the body, and a 16 MiB response cap.
+- The `track_pageview` middleware, `Trackable` models, the tracking-script view and
+  `plausible_script()` template function, the `plausible:health` command, and `PlausibleFake`.
+

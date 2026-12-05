@@ -1,0 +1,527 @@
+[
+    {
+        "status": 200,
+        "site": "example.com",
+        "requests": [
+            {
+                "method": "GET",
+                "url": "https://plausible.test/api/v1/stats/realtime/visitors?site_id=example.com",
+                "headers": {
+                    "Authorization": "Bearer test-api-key"
+                },
+                "body": null
+            }
+        ],
+        "result": {
+            "has_url": true,
+            "has_key": true,
+            "reachable": true,
+            "authorized": true,
+            "status": 200,
+            "message": "Plausible is reachable and the API key can read stats for example.com.",
+            "configured": true,
+            "ok": true
+        }
+    },
+    {
+        "status": 200,
+        "site": null,
+        "requests": [
+            {
+                "method": "GET",
+                "url": "https://plausible.test/api/v1/sites?limit=1",
+                "headers": {
+                    "Authorization": "Bearer test-api-key"
+                },
+                "body": null
+            }
+        ],
+        "result": {
+            "has_url": true,
+            "has_key": true,
+            "reachable": true,
+            "authorized": true,
+            "status": 200,
+            "message": "Plausible is reachable and the API key is accepted by the Sites API.",
+            "configured": true,
+            "ok": true
+        }
+    },
+    {
+        "status": 204,
+        "site": "example.com",
+        "requests": [
+            {
+                "method": "GET",
+                "url": "https://plausible.test/api/v1/stats/realtime/visitors?site_id=example.com",
+                "headers": {
+                    "Authorization": "Bearer test-api-key"
+                },
+                "body": null
+            }
+        ],
+        "result": {
+            "has_url": true,
+            "has_key": true,
+            "reachable": true,
+            "authorized": true,
+            "status": 204,
+            "message": "Plausible is reachable and the API key can read stats for example.com.",
+            "configured": true,
+            "ok": true
+        }
+    },
+    {
+        "status": 204,
+        "site": null,
+        "requests": [
+            {
+                "method": "GET",
+                "url": "https://plausible.test/api/v1/sites?limit=1",
+                "headers": {
+                    "Authorization": "Bearer test-api-key"
+                },
+                "body": null
+            }
+        ],
+        "result": {
+            "has_url": true,
+            "has_key": true,
+            "reachable": true,
+            "authorized": true,
+            "status": 204,
+            "message": "Plausible is reachable and the API key is accepted by the Sites API.",
+            "configured": true,
+            "ok": true
+        }
+    },
+    {
+        "status": 401,
+        "site": "example.com",
+        "requests": [
+            {
+                "method": "GET",
+                "url": "https://plausible.test/api/v1/stats/realtime/visitors?site_id=example.com",
+                "headers": {
+                    "Authorization": "Bearer test-api-key"
+                },
+                "body": null
+            }
+        ],
+        "result": {
+            "has_url": true,
+            "has_key": true,
+            "reachable": true,
+            "authorized": false,
+            "status": 401,
+            "message": "Plausible rejected the API key for example.com (HTTP 401). Check the key, and that the key's team owns the site.",
+            "configured": true,
+            "ok": false
+        }
+    },
+    {
+        "status": 401,
+        "site": null,
+        "requests": [
+            {
+                "method": "GET",
+                "url": "https://plausible.test/api/v1/sites?limit=1",
+                "headers": {
+                    "Authorization": "Bearer test-api-key"
+                },
+                "body": null
+            }
+        ],
+        "result": {
+            "has_url": true,
+            "has_key": true,
+            "reachable": true,
+            "authorized": false,
+            "status": 401,
+            "message": "The API key cannot use the Sites API (HTTP 401). Stats API keys are refused there, and the Sites API needs a Sites API key (an Enterprise feature). Set PLAUSIBLE_SITE, or run `plausible:health --site=<domain>`, to verify a Stats API key against the Stats API instead.",
+            "configured": true,
+            "ok": false
+        }
+    },
+    {
+        "status": 402,
+        "site": "example.com",
+        "requests": [
+            {
+                "method": "GET",
+                "url": "https://plausible.test/api/v1/stats/realtime/visitors?site_id=example.com",
+                "headers": {
+                    "Authorization": "Bearer test-api-key"
+                },
+                "body": null
+            }
+        ],
+        "result": {
+            "has_url": true,
+            "has_key": true,
+            "reachable": true,
+            "authorized": false,
+            "status": 402,
+            "message": "Plausible rejected the API key for example.com (HTTP 402). Check the key, and that the key's team owns the site.",
+            "configured": true,
+            "ok": false
+        }
+    },
+    {
+        "status": 402,
+        "site": null,
+        "requests": [
+            {
+                "method": "GET",
+                "url": "https://plausible.test/api/v1/sites?limit=1",
+                "headers": {
+                    "Authorization": "Bearer test-api-key"
+                },
+                "body": null
+            }
+        ],
+        "result": {
+            "has_url": true,
+            "has_key": true,
+            "reachable": true,
+            "authorized": false,
+            "status": 402,
+            "message": "The API key cannot use the Sites API (HTTP 402). Stats API keys are refused there, and the Sites API needs a Sites API key (an Enterprise feature). Set PLAUSIBLE_SITE, or run `plausible:health --site=<domain>`, to verify a Stats API key against the Stats API instead.",
+            "configured": true,
+            "ok": false
+        }
+    },
+    {
+        "status": 403,
+        "site": "example.com",
+        "requests": [
+            {
+                "method": "GET",
+                "url": "https://plausible.test/api/v1/stats/realtime/visitors?site_id=example.com",
+                "headers": {
+                    "Authorization": "Bearer test-api-key"
+                },
+                "body": null
+            }
+        ],
+        "result": {
+            "has_url": true,
+            "has_key": true,
+            "reachable": true,
+            "authorized": false,
+            "status": 403,
+            "message": "Plausible rejected the API key for example.com (HTTP 403). Check the key, and that the key's team owns the site.",
+            "configured": true,
+            "ok": false
+        }
+    },
+    {
+        "status": 403,
+        "site": null,
+        "requests": [
+            {
+                "method": "GET",
+                "url": "https://plausible.test/api/v1/sites?limit=1",
+                "headers": {
+                    "Authorization": "Bearer test-api-key"
+                },
+                "body": null
+            }
+        ],
+        "result": {
+            "has_url": true,
+            "has_key": true,
+            "reachable": true,
+            "authorized": false,
+            "status": 403,
+            "message": "The API key cannot use the Sites API (HTTP 403). Stats API keys are refused there, and the Sites API needs a Sites API key (an Enterprise feature). Set PLAUSIBLE_SITE, or run `plausible:health --site=<domain>`, to verify a Stats API key against the Stats API instead.",
+            "configured": true,
+            "ok": false
+        }
+    },
+    {
+        "status": 404,
+        "site": "example.com",
+        "requests": [
+            {
+                "method": "GET",
+                "url": "https://plausible.test/api/v1/stats/realtime/visitors?site_id=example.com",
+                "headers": {
+                    "Authorization": "Bearer test-api-key"
+                },
+                "body": null
+            }
+        ],
+        "result": {
+            "has_url": true,
+            "has_key": true,
+            "reachable": false,
+            "authorized": false,
+            "status": 404,
+            "message": "Plausible API endpoint not found (HTTP 404). Check that PLAUSIBLE_URL points at your Plausible instance.",
+            "configured": true,
+            "ok": false
+        }
+    },
+    {
+        "status": 404,
+        "site": null,
+        "requests": [
+            {
+                "method": "GET",
+                "url": "https://plausible.test/api/v1/sites?limit=1",
+                "headers": {
+                    "Authorization": "Bearer test-api-key"
+                },
+                "body": null
+            }
+        ],
+        "result": {
+            "has_url": true,
+            "has_key": true,
+            "reachable": false,
+            "authorized": false,
+            "status": 404,
+            "message": "Plausible API endpoint not found (HTTP 404). Check that PLAUSIBLE_URL points at your Plausible instance.",
+            "configured": true,
+            "ok": false
+        }
+    },
+    {
+        "status": 418,
+        "site": "example.com",
+        "requests": [
+            {
+                "method": "GET",
+                "url": "https://plausible.test/api/v1/stats/realtime/visitors?site_id=example.com",
+                "headers": {
+                    "Authorization": "Bearer test-api-key"
+                },
+                "body": null
+            }
+        ],
+        "result": {
+            "has_url": true,
+            "has_key": true,
+            "reachable": true,
+            "authorized": false,
+            "status": 418,
+            "message": "Plausible refused the health probe (HTTP 418).",
+            "configured": true,
+            "ok": false
+        }
+    },
+    {
+        "status": 418,
+        "site": null,
+        "requests": [
+            {
+                "method": "GET",
+                "url": "https://plausible.test/api/v1/sites?limit=1",
+                "headers": {
+                    "Authorization": "Bearer test-api-key"
+                },
+                "body": null
+            }
+        ],
+        "result": {
+            "has_url": true,
+            "has_key": true,
+            "reachable": true,
+            "authorized": false,
+            "status": 418,
+            "message": "Plausible refused the health probe (HTTP 418).",
+            "configured": true,
+            "ok": false
+        }
+    },
+    {
+        "status": 429,
+        "site": "example.com",
+        "requests": [
+            {
+                "method": "GET",
+                "url": "https://plausible.test/api/v1/stats/realtime/visitors?site_id=example.com",
+                "headers": {
+                    "Authorization": "Bearer test-api-key"
+                },
+                "body": null
+            }
+        ],
+        "result": {
+            "has_url": true,
+            "has_key": true,
+            "reachable": true,
+            "authorized": false,
+            "status": 429,
+            "message": "Plausible is rate-limiting this API key (HTTP 429), so it could not be verified. Retry later.",
+            "configured": true,
+            "ok": false
+        }
+    },
+    {
+        "status": 429,
+        "site": null,
+        "requests": [
+            {
+                "method": "GET",
+                "url": "https://plausible.test/api/v1/sites?limit=1",
+                "headers": {
+                    "Authorization": "Bearer test-api-key"
+                },
+                "body": null
+            }
+        ],
+        "result": {
+            "has_url": true,
+            "has_key": true,
+            "reachable": true,
+            "authorized": false,
+            "status": 429,
+            "message": "Plausible is rate-limiting this API key (HTTP 429), so it could not be verified. Retry later.",
+            "configured": true,
+            "ok": false
+        }
+    },
+    {
+        "status": 500,
+        "site": "example.com",
+        "requests": [
+            {
+                "method": "GET",
+                "url": "https://plausible.test/api/v1/stats/realtime/visitors?site_id=example.com",
+                "headers": {
+                    "Authorization": "Bearer test-api-key"
+                },
+                "body": null
+            }
+        ],
+        "result": {
+            "has_url": true,
+            "has_key": true,
+            "reachable": false,
+            "authorized": false,
+            "status": 500,
+            "message": "Plausible answered with a server error (HTTP 500).",
+            "configured": true,
+            "ok": false
+        }
+    },
+    {
+        "status": 500,
+        "site": null,
+        "requests": [
+            {
+                "method": "GET",
+                "url": "https://plausible.test/api/v1/sites?limit=1",
+                "headers": {
+                    "Authorization": "Bearer test-api-key"
+                },
+                "body": null
+            }
+        ],
+        "result": {
+            "has_url": true,
+            "has_key": true,
+            "reachable": false,
+            "authorized": false,
+            "status": 500,
+            "message": "Plausible answered with a server error (HTTP 500).",
+            "configured": true,
+            "ok": false
+        }
+    },
+    {
+        "status": 503,
+        "site": "example.com",
+        "requests": [
+            {
+                "method": "GET",
+                "url": "https://plausible.test/api/v1/stats/realtime/visitors?site_id=example.com",
+                "headers": {
+                    "Authorization": "Bearer test-api-key"
+                },
+                "body": null
+            }
+        ],
+        "result": {
+            "has_url": true,
+            "has_key": true,
+            "reachable": false,
+            "authorized": false,
+            "status": 503,
+            "message": "Plausible answered with a server error (HTTP 503).",
+            "configured": true,
+            "ok": false
+        }
+    },
+    {
+        "status": 503,
+        "site": null,
+        "requests": [
+            {
+                "method": "GET",
+                "url": "https://plausible.test/api/v1/sites?limit=1",
+                "headers": {
+                    "Authorization": "Bearer test-api-key"
+                },
+                "body": null
+            }
+        ],
+        "result": {
+            "has_url": true,
+            "has_key": true,
+            "reachable": false,
+            "authorized": false,
+            "status": 503,
+            "message": "Plausible answered with a server error (HTTP 503).",
+            "configured": true,
+            "ok": false
+        }
+    },
+    {
+        "status": 200,
+        "site": "config: default.test",
+        "requests": [],
+        "result": {
+            "has_url": true,
+            "has_key": true,
+            "reachable": true,
+            "authorized": true,
+            "status": 200,
+            "message": "Plausible is reachable and the API key can read stats for default.test.",
+            "configured": true,
+            "ok": true
+        }
+    },
+    {
+        "status": null,
+        "site": "no key",
+        "requests": [],
+        "result": {
+            "has_url": true,
+            "has_key": false,
+            "reachable": false,
+            "authorized": false,
+            "status": null,
+            "message": "Plausible is not fully configured. Set PLAUSIBLE_URL and PLAUSIBLE_API_KEY (the key is needed for the Stats and Sites APIs; event capture works without it).",
+            "configured": false,
+            "ok": false
+        }
+    },
+    {
+        "status": null,
+        "site": "no url, no key",
+        "requests": [],
+        "result": {
+            "has_url": false,
+            "has_key": false,
+            "reachable": false,
+            "authorized": false,
+            "status": null,
+            "message": "Plausible is not fully configured. Set PLAUSIBLE_URL and PLAUSIBLE_API_KEY (the key is needed for the Stats and Sites APIs; event capture works without it).",
+            "configured": false,
+            "ok": false
+        }
+    }
+]

@@ -1,0 +1,131 @@
+{
+    "defaults": {
+        "stats": [
+            {
+                "key": "plausible:stats:app:plausible.test",
+                "limit": 600,
+                "per": "hour",
+                "adaptive": true,
+                "max_wait": null,
+                "jitter": 0
+            },
+            {
+                "key": "plausible:stats:app:plausible.test",
+                "limit": 600,
+                "per": "hour",
+                "adaptive": true,
+                "max_wait": null,
+                "jitter": 0
+            }
+        ],
+        "events": [
+            {
+                "key": "plausible:events:app:plausible.test:example.com",
+                "limit": 6000,
+                "per": "minute",
+                "adaptive": true,
+                "max_wait": null,
+                "jitter": 0
+            },
+            {
+                "key": "plausible:events:app:plausible.test",
+                "limit": 6000,
+                "per": "minute",
+                "adaptive": true,
+                "max_wait": null,
+                "jitter": 0
+            }
+        ],
+        "sites": [
+            {
+                "key": "plausible:sites:app:plausible.test",
+                "limit": 60,
+                "per": "hour",
+                "adaptive": true,
+                "max_wait": null,
+                "jitter": 0
+            },
+            {
+                "key": "plausible:sites:app:plausible.test",
+                "limit": 60,
+                "per": "hour",
+                "adaptive": true,
+                "max_wait": null,
+                "jitter": 0
+            }
+        ]
+    },
+    "custom": {
+        "stats": [
+            {
+                "key": "plausible:stats:tenant-7:analytics.example.org:example.com",
+                "limit": 120,
+                "per": "minute",
+                "adaptive": false,
+                "max_wait": 2500,
+                "jitter": 40
+            },
+            {
+                "key": "plausible:stats:tenant-7:analytics.example.org",
+                "limit": 120,
+                "per": "minute",
+                "adaptive": false,
+                "max_wait": 2500,
+                "jitter": 40
+            },
+            {
+                "key": "plausible:stats:tenant-7:analytics.example.org",
+                "limit": 120,
+                "per": "minute",
+                "adaptive": false,
+                "max_wait": 2500,
+                "jitter": 40
+            }
+        ],
+        "events": [
+            {
+                "enabled": false
+            },
+            {
+                "enabled": false
+            },
+            {
+                "enabled": false
+            }
+        ],
+        "sites": [
+            {
+                "key": "plausible:sites:app:analytics.example.org",
+                "limit": 60,
+                "per": "hour",
+                "adaptive": true,
+                "max_wait": null,
+                "jitter": 0
+            },
+            {
+                "key": "plausible:sites:app:analytics.example.org",
+                "limit": 60,
+                "per": "hour",
+                "adaptive": true,
+                "max_wait": null,
+                "jitter": 0
+            },
+            {
+                "key": "plausible:sites:app:analytics.example.org",
+                "limit": 60,
+                "per": "hour",
+                "adaptive": true,
+                "max_wait": null,
+                "jitter": 0
+            }
+        ]
+    },
+    "hostless": {
+        "key": "plausible:sites:app:plausible.io",
+        "limit": 60,
+        "per": "hour",
+        "adaptive": true,
+        "max_wait": null,
+        "jitter": 0
+    }
+}

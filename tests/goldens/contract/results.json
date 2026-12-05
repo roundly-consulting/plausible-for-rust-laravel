@@ -1,0 +1,1110 @@
+{
+    "aggregate": {
+        "recorded": {
+            "collect": {
+                "bounce_rate": {
+                    "value": 10,
+                    "type": "int"
+                },
+                "events": {
+                    "value": 410,
+                    "type": "int"
+                },
+                "pageviews": {
+                    "value": 4103,
+                    "type": "int"
+                },
+                "visit_duration": {
+                    "value": 231,
+                    "type": "int"
+                },
+                "visitors": {
+                    "value": 2001,
+                    "type": "int"
+                },
+                "visits": {
+                    "value": 4103,
+                    "type": "int"
+                }
+            },
+            "metrics": {
+                "visitors": {
+                    "has": true,
+                    "metric": {
+                        "value": 2001,
+                        "type": "int"
+                    },
+                    "change": {
+                        "value": 30,
+                        "type": "int"
+                    }
+                },
+                "bounce_rate": {
+                    "has": true,
+                    "metric": {
+                        "value": 10,
+                        "type": "int"
+                    },
+                    "change": {
+                        "value": 50,
+                        "type": "int"
+                    }
+                },
+                "views_per_visit": {
+                    "has": false,
+                    "metric": {
+                        "value": 0,
+                        "type": "int"
+                    },
+                    "change": null
+                },
+                "pageviews": {
+                    "has": true,
+                    "metric": {
+                        "value": 4103,
+                        "type": "int"
+                    },
+                    "change": {
+                        "value": -38,
+                        "type": "int"
+                    }
+                },
+                "unknown": {
+                    "has": false,
+                    "metric": {
+                        "value": 0,
+                        "type": "int"
+                    },
+                    "change": null
+                }
+            }
+        },
+        "floats": {
+            "collect": {
+                "bounce_rate": {
+                    "value": 41.5,
+                    "type": "float"
+                },
+                "visitors": {
+                    "value": 3,
+                    "type": "int"
+                },
+                "views_per_visit": {
+                    "value": 1,
+                    "type": "float"
+                }
+            },
+            "metrics": {
+                "visitors": {
+                    "has": true,
+                    "metric": {
+                        "value": 3,
+                        "type": "int"
+                    },
+                    "change": null
+                },
+                "bounce_rate": {
+                    "has": true,
+                    "metric": {
+                        "value": 41.5,
+                        "type": "float"
+                    },
+                    "change": {
+                        "value": -2,
+                        "type": "float"
+                    }
+                },
+                "views_per_visit": {
+                    "has": true,
+                    "metric": {
+                        "value": 1,
+                        "type": "float"
+                    },
+                    "change": null
+                },
+                "pageviews": {
+                    "has": false,
+                    "metric": {
+                        "value": 0,
+                        "type": "int"
+                    },
+                    "change": null
+                },
+                "unknown": {
+                    "has": false,
+                    "metric": {
+                        "value": 0,
+                        "type": "int"
+                    },
+                    "change": null
+                }
+            }
+        },
+        "missing_value": {
+            "collect": {
+                "visitors": {
+                    "value": 0,
+                    "type": "int"
+                }
+            },
+            "metrics": {
+                "visitors": {
+                    "has": true,
+                    "metric": {
+                        "value": 0,
+                        "type": "int"
+                    },
+                    "change": {
+                        "value": 5,
+                        "type": "int"
+                    }
+                },
+                "bounce_rate": {
+                    "has": false,
+                    "metric": {
+                        "value": 0,
+                        "type": "int"
+                    },
+                    "change": null
+                },
+                "views_per_visit": {
+                    "has": false,
+                    "metric": {
+                        "value": 0,
+                        "type": "int"
+                    },
+                    "change": null
+                },
+                "pageviews": {
+                    "has": false,
+                    "metric": {
+                        "value": 0,
+                        "type": "int"
+                    },
+                    "change": null
+                },
+                "unknown": {
+                    "has": false,
+                    "metric": {
+                        "value": 0,
+                        "type": "int"
+                    },
+                    "change": null
+                }
+            }
+        },
+        "not_an_object": {
+            "collect": [],
+            "metrics": {
+                "visitors": {
+                    "has": false,
+                    "metric": {
+                        "value": 0,
+                        "type": "int"
+                    },
+                    "change": null
+                },
+                "bounce_rate": {
+                    "has": false,
+                    "metric": {
+                        "value": 0,
+                        "type": "int"
+                    },
+                    "change": null
+                },
+                "views_per_visit": {
+                    "has": false,
+                    "metric": {
+                        "value": 0,
+                        "type": "int"
+                    },
+                    "change": null
+                },
+                "pageviews": {
+                    "has": false,
+                    "metric": {
+                        "value": 0,
+                        "type": "int"
+                    },
+                    "change": null
+                },
+                "unknown": {
+                    "has": false,
+                    "metric": {
+                        "value": 0,
+                        "type": "int"
+                    },
+                    "change": null
+                }
+            }
+        },
+        "empty": {
+            "collect": [],
+            "metrics": {
+                "visitors": {
+                    "has": false,
+                    "metric": {
+                        "value": 0,
+                        "type": "int"
+                    },
+                    "change": null
+                },
+                "bounce_rate": {
+                    "has": false,
+                    "metric": {
+                        "value": 0,
+                        "type": "int"
+                    },
+                    "change": null
+                },
+                "views_per_visit": {
+                    "has": false,
+                    "metric": {
+                        "value": 0,
+                        "type": "int"
+                    },
+                    "change": null
+                },
+                "pageviews": {
+                    "has": false,
+                    "metric": {
+                        "value": 0,
+                        "type": "int"
+                    },
+                    "change": null
+                },
+                "unknown": {
+                    "has": false,
+                    "metric": {
+                        "value": 0,
+                        "type": "int"
+                    },
+                    "change": null
+                }
+            }
+        },
+        "invalid_json": {
+            "collect": [],
+            "metrics": {
+                "visitors": {
+                    "has": false,
+                    "metric": {
+                        "value": 0,
+                        "type": "int"
+                    },
+                    "change": null
+                },
+                "bounce_rate": {
+                    "has": false,
+                    "metric": {
+                        "value": 0,
+                        "type": "int"
+                    },
+                    "change": null
+                },
+                "views_per_visit": {
+                    "has": false,
+                    "metric": {
+                        "value": 0,
+                        "type": "int"
+                    },
+                    "change": null
+                },
+                "pageviews": {
+                    "has": false,
+                    "metric": {
+                        "value": 0,
+                        "type": "int"
+                    },
+                    "change": null
+                },
+                "unknown": {
+                    "has": false,
+                    "metric": {
+                        "value": 0,
+                        "type": "int"
+                    },
+                    "change": null
+                }
+            }
+        }
+    },
+    "timeseries": {
+        "recorded": [
+            {
+                "date": "2023-01-03 00:00:00",
+                "metrics": {
+                    "visitors": {
+                        "value": 0,
+                        "type": "int"
+                    },
+                    "pageviews": {
+                        "value": 4,
+                        "type": "int"
+                    }
+                },
+                "visitors": {
+                    "value": 0,
+                    "type": "int"
+                },
+                "missing": {
+                    "value": 0,
+                    "type": "int"
+                }
+            },
+            {
+                "date": "2023-01-04 00:00:00",
+                "metrics": {
+                    "visitors": {
+                        "value": 2,
+                        "type": "int"
+                    },
+                    "bounce_rate": {
+                        "value": 33.3,
+                        "type": "float"
+                    }
+                },
+                "visitors": {
+                    "value": 2,
+                    "type": "int"
+                },
+                "missing": {
+                    "value": 0,
+                    "type": "int"
+                }
+            }
+        ],
+        "month": [
+            {
+                "date": "2025-10-01 00:00:00",
+                "metrics": {
+                    "visitors": {
+                        "value": 120,
+                        "type": "int"
+                    }
+                },
+                "visitors": {
+                    "value": 120,
+                    "type": "int"
+                },
+                "missing": {
+                    "value": 0,
+                    "type": "int"
+                }
+            }
+        ],
+        "datetime": [
+            {
+                "date": "2026-03-14 13:00:00",
+                "metrics": {
+                    "visitors": {
+                        "value": 1,
+                        "type": "int"
+                    }
+                },
+                "visitors": {
+                    "value": 1,
+                    "type": "int"
+                },
+                "missing": {
+                    "value": 0,
+                    "type": "int"
+                }
+            }
+        ],
+        "missing_date": [
+            {
+                "date": "2026-03-15 10:00:00",
+                "metrics": {
+                    "visitors": {
+                        "value": 5,
+                        "type": "int"
+                    }
+                },
+                "visitors": {
+                    "value": 5,
+                    "type": "int"
+                },
+                "missing": {
+                    "value": 0,
+                    "type": "int"
+                }
+            }
+        ],
+        "mixed_rows": [
+            {
+                "date": "2023-01-03 00:00:00",
+                "metrics": {
+                    "visitors": {
+                        "value": 7,
+                        "type": "int"
+                    }
+                },
+                "visitors": {
+                    "value": 7,
+                    "type": "int"
+                },
+                "missing": {
+                    "value": 0,
+                    "type": "int"
+                }
+            }
+        ],
+        "not_a_list": []
+    },
+    "breakdown": {
+        "recorded": [
+            {
+                "data": {
+                    "page": "/",
+                    "visitors": {
+                        "value": 1,
+                        "type": "int"
+                    }
+                },
+                "visitors": {
+                    "value": 1,
+                    "type": "int"
+                },
+                "bounce_rate": {
+                    "value": 0,
+                    "type": "int"
+                },
+                "source": null
+            },
+            {
+                "data": {
+                    "page": "/test",
+                    "visitors": {
+                        "value": 1,
+                        "type": "int"
+                    }
+                },
+                "visitors": {
+                    "value": 1,
+                    "type": "int"
+                },
+                "bounce_rate": {
+                    "value": 0,
+                    "type": "int"
+                },
+                "source": null
+            }
+        ],
+        "metrics": [
+            {
+                "data": {
+                    "source": "Google",
+                    "visitors": {
+                        "value": 10,
+                        "type": "int"
+                    },
+                    "bounce_rate": {
+                        "value": 55.5,
+                        "type": "float"
+                    }
+                },
+                "visitors": {
+                    "value": 10,
+                    "type": "int"
+                },
+                "bounce_rate": {
+                    "value": 55.5,
+                    "type": "float"
+                },
+                "source": "Google"
+            },
+            {
+                "data": {
+                    "source": "",
+                    "visitors": "7"
+                },
+                "visitors": {
+                    "value": 0,
+                    "type": "int"
+                },
+                "bounce_rate": {
+                    "value": 0,
+                    "type": "int"
+                },
+                "source": ""
+            }
+        ],
+        "mixed_rows": [
+            {
+                "data": {
+                    "page": "/x",
+                    "visitors": {
+                        "value": 1,
+                        "type": "int"
+                    }
+                },
+                "visitors": {
+                    "value": 1,
+                    "type": "int"
+                },
+                "bounce_rate": {
+                    "value": 0,
+                    "type": "int"
+                },
+                "source": null
+            }
+        ],
+        "empty": []
+    },
+    "query": {
+        "recorded": {
+            "rows": [
+                {
+                    "metrics": [
+                        {
+                            "value": 100,
+                            "type": "int"
+                        },
+                        {
+                            "value": 0.5,
+                            "type": "float"
+                        }
+                    ],
+                    "dimensions": [
+                        "/blog"
+                    ],
+                    "metric_0": {
+                        "value": 100,
+                        "type": "int"
+                    },
+                    "metric_1": {
+                        "value": 0.5,
+                        "type": "float"
+                    },
+                    "metric_5": {
+                        "value": 0,
+                        "type": "int"
+                    },
+                    "dimension_0": "/blog",
+                    "dimension_1": null
+                },
+                {
+                    "metrics": [
+                        {
+                            "value": 50,
+                            "type": "int"
+                        },
+                        {
+                            "value": 0.3,
+                            "type": "float"
+                        }
+                    ],
+                    "dimensions": [
+                        "/about"
+                    ],
+                    "metric_0": {
+                        "value": 50,
+                        "type": "int"
+                    },
+                    "metric_1": {
+                        "value": 0.3,
+                        "type": "float"
+                    },
+                    "metric_5": {
+                        "value": 0,
+                        "type": "int"
+                    },
+                    "dimension_0": "/about",
+                    "dimension_1": null
+                }
+            ],
+            "meta": {
+                "imports_included": false
+            },
+            "query": {
+                "site_id": "localhost",
+                "metrics": [
+                    "visitors",
+                    "bounce_rate"
+                ]
+            }
+        },
+        "ragged": {
+            "rows": [
+                {
+                    "metrics": [
+                        {
+                            "value": 1,
+                            "type": "int"
+                        }
+                    ],
+                    "dimensions": [],
+                    "metric_0": {
+                        "value": 1,
+                        "type": "int"
+                    },
+                    "metric_1": {
+                        "value": 0,
+                        "type": "int"
+                    },
+                    "metric_5": {
+                        "value": 0,
+                        "type": "int"
+                    },
+                    "dimension_0": null,
+                    "dimension_1": null
+                },
+                {
+                    "metrics": [],
+                    "dimensions": [],
+                    "metric_0": {
+                        "value": 0,
+                        "type": "int"
+                    },
+                    "metric_1": {
+                        "value": 0,
+                        "type": "int"
+                    },
+                    "metric_5": {
+                        "value": 0,
+                        "type": "int"
+                    },
+                    "dimension_0": null,
+                    "dimension_1": null
+                },
+                {
+                    "metrics": [],
+                    "dimensions": [
+                        "a",
+                        "b"
+                    ],
+                    "metric_0": {
+                        "value": 0,
+                        "type": "int"
+                    },
+                    "metric_1": {
+                        "value": 0,
+                        "type": "int"
+                    },
+                    "metric_5": {
+                        "value": 0,
+                        "type": "int"
+                    },
+                    "dimension_0": "a",
+                    "dimension_1": "b"
+                }
+            ],
+            "meta": [],
+            "query": []
+        },
+        "empty": {
+            "rows": [],
+            "meta": [],
+            "query": []
+        }
+    },
+    "payloads": {
+        "site": {
+            "site": {
+                "domain": "example.com",
+                "timezone": "Europe/Bratislava",
+                "data": {
+                    "domain": "example.com",
+                    "timezone": "Europe/Bratislava",
+                    "custom": 1
+                }
+            },
+            "goal": {
+                "id": null,
+                "goal_type": null,
+                "event_name": null,
+                "page_path": null,
+                "data": {
+                    "domain": "example.com",
+                    "timezone": "Europe/Bratislava",
+                    "custom": 1
+                }
+            },
+            "shared_link": {
+                "name": null,
+                "url": null,
+                "data": {
+                    "domain": "example.com",
+                    "timezone": "Europe/Bratislava",
+                    "custom": 1
+                }
+            }
+        },
+        "site_wrong_types": {
+            "site": {
+                "domain": null,
+                "timezone": null,
+                "data": {
+                    "domain": 5,
+                    "timezone": null
+                }
+            },
+            "goal": {
+                "id": null,
+                "goal_type": null,
+                "event_name": null,
+                "page_path": null,
+                "data": {
+                    "domain": 5,
+                    "timezone": null
+                }
+            },
+            "shared_link": {
+                "name": null,
+                "url": null,
+                "data": {
+                    "domain": 5,
+                    "timezone": null
+                }
+            }
+        },
+        "goal_int": {
+            "site": {
+                "domain": null,
+                "timezone": null,
+                "data": {
+                    "id": 42,
+                    "goal_type": "event",
+                    "event_name": "Signup",
+                    "page_path": null,
+                    "display_name": "Signup"
+                }
+            },
+            "goal": {
+                "id": 42,
+                "goal_type": "event",
+                "event_name": "Signup",
+                "page_path": null,
+                "data": {
+                    "id": 42,
+                    "goal_type": "event",
+                    "event_name": "Signup",
+                    "page_path": null,
+                    "display_name": "Signup"
+                }
+            },
+            "shared_link": {
+                "name": null,
+                "url": null,
+                "data": {
+                    "id": 42,
+                    "goal_type": "event",
+                    "event_name": "Signup",
+                    "page_path": null,
+                    "display_name": "Signup"
+                }
+            }
+        },
+        "goal_string": {
+            "site": {
+                "domain": null,
+                "timezone": null,
+                "data": {
+                    "id": "g-1",
+                    "goal_type": "page",
+                    "event_name": null,
+                    "page_path": "/pricing"
+                }
+            },
+            "goal": {
+                "id": "g-1",
+                "goal_type": "page",
+                "event_name": null,
+                "page_path": "/pricing",
+                "data": {
+                    "id": "g-1",
+                    "goal_type": "page",
+                    "event_name": null,
+                    "page_path": "/pricing"
+                }
+            },
+            "shared_link": {
+                "name": null,
+                "url": null,
+                "data": {
+                    "id": "g-1",
+                    "goal_type": "page",
+                    "event_name": null,
+                    "page_path": "/pricing"
+                }
+            }
+        },
+        "goal_float": {
+            "site": {
+                "domain": null,
+                "timezone": null,
+                "data": {
+                    "id": 1.5,
+                    "goal_type": 7
+                }
+            },
+            "goal": {
+                "id": null,
+                "goal_type": null,
+                "event_name": null,
+                "page_path": null,
+                "data": {
+                    "id": 1.5,
+                    "goal_type": 7
+                }
+            },
+            "shared_link": {
+                "name": null,
+                "url": null,
+                "data": {
+                    "id": 1.5,
+                    "goal_type": 7
+                }
+            }
+        },
+        "shared_link": {
+            "site": {
+                "domain": null,
+                "timezone": null,
+                "data": {
+                    "name": "Public",
+                    "url": "https://plausible.test/share/example.com?auth=abc"
+                }
+            },
+            "goal": {
+                "id": null,
+                "goal_type": null,
+                "event_name": null,
+                "page_path": null,
+                "data": {
+                    "name": "Public",
+                    "url": "https://plausible.test/share/example.com?auth=abc"
+                }
+            },
+            "shared_link": {
+                "name": "Public",
+                "url": "https://plausible.test/share/example.com?auth=abc",
+                "data": {
+                    "name": "Public",
+                    "url": "https://plausible.test/share/example.com?auth=abc"
+                }
+            }
+        },
+        "shared_link_wrong_types": {
+            "site": {
+                "domain": null,
+                "timezone": null,
+                "data": {
+                    "name": [
+                        "x"
+                    ],
+                    "url": false
+                }
+            },
+            "goal": {
+                "id": null,
+                "goal_type": null,
+                "event_name": null,
+                "page_path": null,
+                "data": {
+                    "name": [
+                        "x"
+                    ],
+                    "url": false
+                }
+            },
+            "shared_link": {
+                "name": null,
+                "url": null,
+                "data": {
+                    "name": [
+                        "x"
+                    ],
+                    "url": false
+                }
+            }
+        },
+        "list": {
+            "site": {
+                "domain": null,
+                "timezone": null,
+                "data": [
+                    1,
+                    2
+                ]
+            },
+            "goal": {
+                "id": null,
+                "goal_type": null,
+                "event_name": null,
+                "page_path": null,
+                "data": [
+                    1,
+                    2
+                ]
+            },
+            "shared_link": {
+                "name": null,
+                "url": null,
+                "data": [
+                    1,
+                    2
+                ]
+            }
+        },
+        "empty": {
+            "site": {
+                "domain": null,
+                "timezone": null,
+                "data": []
+            },
+            "goal": {
+                "id": null,
+                "goal_type": null,
+                "event_name": null,
+                "page_path": null,
+                "data": []
+            },
+            "shared_link": {
+                "name": null,
+                "url": null,
+                "data": []
+            }
+        }
+    },
+    "realtime": [
+        {
+            "body": "10",
+            "visitors": 10
+        },
+        {
+            "body": " 7",
+            "visitors": 7
+        },
+        {
+            "body": "\n8\n",
+            "visitors": 8
+        },
+        {
+            "body": "12abc",
+            "visitors": 12
+        },
+        {
+            "body": "abc",
+            "visitors": 0
+        },
+        {
+            "body": "",
+            "visitors": 0
+        },
+        {
+            "body": "-5",
+            "visitors": -5
+        },
+        {
+            "body": "+4",
+            "visitors": 4
+        },
+        {
+            "body": "3.9",
+            "visitors": 3
+        },
+        {
+            "body": "1e3",
+            "visitors": 1000
+        },
+        {
+            "body": "1.5e1x",
+            "visitors": 15
+        },
+        {
+            "body": "0x1A",
+            "visitors": 0
+        },
+        {
+            "body": "99999999999999999999",
+            "visitors": 9223372036854775807
+        },
+        {
+            "body": "-99999999999999999999",
+            "visitors": -9223372036854775808
+        },
+        {
+            "body": "  -0012",
+            "visitors": -12
+        },
+        {
+            "body": ".5",
+            "visitors": 0
+        },
+        {
+            "body": "-",
+            "visitors": 0
+        }
+    ],
+    "deleted": [
+        {
+            "body": "{\"deleted\":true}",
+            "site": true,
+            "goal": true
+        },
+        {
+            "body": "{\"deleted\":false}",
+            "site": false,
+            "goal": false
+        },
+        {
+            "body": "",
+            "site": true,
+            "goal": true
+        },
+        {
+            "body": "{}",
+            "site": true,
+            "goal": true
+        },
+        {
+            "body": "{\"deleted\":\"false\"}",
+            "site": true,
+            "goal": true
+        },
+        {
+            "body": "{\"deleted\":0}",
+            "site": true,
+            "goal": true
+        },
+        {
+            "body": "null",
+            "site": true,
+            "goal": true
+        },
+        {
+            "body": "[]",
+            "site": true,
+            "goal": true
+        }
+    ],
+    "lists": [
+        {
+            "body": "{\"sites\":[{\"domain\":\"a.test\"},\"x\",{\"domain\":\"b.test\",\"timezone\":\"UTC\"}],\"meta\":{\"after\":null}}",
+            "domains": [
+                "a.test",
+                "b.test"
+            ],
+            "requests": 1
+        },
+        {
+            "body": "{\"sites\":\"x\"}",
+            "domains": [],
+            "requests": 1
+        },
+        {
+            "body": "{\"sites\":[],\"meta\":{\"after\":\"\"}}",
+            "domains": [],
+            "requests": 1
+        },
+        {
+            "body": "{\"sites\":[{\"domain\":\"c.test\"}],\"meta\":{\"after\":5}}",
+            "domains": [
+                "c.test"
+            ],
+            "requests": 1
+        }
+    ]
+}

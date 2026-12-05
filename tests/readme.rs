@@ -1,62 +1,70 @@
 //! The README's usage example, run as written.
 
-use std::sync::Arc;
+mod common;
 
+use laravel::http::client;
 use laravel::testing::prelude::*;
-use package_template_for_rust_laravel::{
-    PackageTemplateApi, PackageTemplateFake, PackageTemplateServiceProvider, package_template,
-};
-use package_toolkit_for_rust_laravel::locale;
+use plausible_for_rust_laravel::data::MetricValue;
+use plausible_for_rust_laravel::enums::{Metric, Property};
+use plausible_for_rust_laravel::plausible;
+use serde_json::json;
 
 fn create() -> Application {
-    testing_for_rust_laravel::app::configure(env!("CARGO_MANIFEST_DIR"), PackageTemplateServiceProvider).create()
-}
-
-fn create_repeating() -> Application {
-    testing_for_rust_laravel::app::configure(env!("CARGO_MANIFEST_DIR"), PackageTemplateServiceProvider)
-        .with_envs([("PACKAGE_TEMPLATE_REPEAT", "2")])
+    common::configure()
+        .with_envs([("PLAUSIBLE_SITE", "example.com"), ("PLAUSIBLE_TRACKING_QUEUE", "false")])
         .create()
 }
 
 #[laravel::test(app = create)]
 async fn the_readme_example_works(app: Application) -> laravel::Result<()> {
     let _ = &app;
-    assert_eq!(package_template().await?.greet("Ada").await?, "Hello, Ada!");
+    let http = client::fake()
+        .with(
+            "*/api/v1/stats/aggregate*",
+            json!({"results": {"visitors": {"value": 42}, "pageviews": {"value": 99}}}),
+        )
+        .with(
+            "*/api/v1/stats/breakdown*",
+            json!({"results": [{"source": "Google", "visitors": 30}]}),
+        )
+        .with("*/api/event", client::response().status(202).body("ok"));
+    let (user_agent, ip_address) = ("Mozilla/5.0", "203.0.113.7");
 
-    locale::set("sk");
-    assert_eq!(package_template().await?.greet("Ada").await?, "Ahoj, Ada!");
+    let plausible = plausible().await?;
+
+    // Visitors and pageviews of the last 7 days.
+    let week = plausible
+        .stats()
+        .query()
+        .metrics([Metric::Visitors, Metric::Pageviews])
+        .last_7_days()
+        .aggregate()
+        .await?;
+    let visitors = week.metric(Metric::Visitors);
+
+    // The top traffic sources, one page of a breakdown.
+    let sources = plausible
+        .stats()
+        .query()
+        .property(Property::VisitSource)
+        .breakdown()
+        .await?;
+
+    // A server-side goal event, as the visitor who triggered it.
+    plausible
+        .events()
+        .set_visitor(user_agent, ip_address)
+        .event("Signup", "https://example.com/register")
+        .prop("plan", "pro")
+        .send()
+        .await?;
+
+    assert_eq!(visitors, MetricValue::Int(42));
+    assert_eq!(sources.rows()[0].get("source"), Some(&json!("Google")));
+    http.assert_sent(|request| {
+        request.url() == "https://plausible.test/api/event"
+            && request.header("X-Forwarded-For") == Some("203.0.113.7")
+            && request.header("Authorization").is_none()
+    });
     Ok(())
-}
-
-#[laravel::test(app = create_repeating)]
-async fn the_greeting_repeats_as_configured(app: Application) -> laravel::Result<()> {
-    let _ = &app;
-    assert_eq!(package_template().await?.greet("Ada").await?, "Hello, Ada! Hello, Ada!");
-    Ok(())
-}
-
-#[laravel::test(app = create)]
-async fn the_fake_records_calls(app: Application) -> laravel::Result<()> {
-    let fake = Arc::new(PackageTemplateFake::default());
-    app.swap_as(fake.clone() as Arc<dyn PackageTemplateApi>);
-    fake.assert_nothing_greeted();
-
-    assert_eq!(package_template().await?.greet("Ada").await?, "greeted Ada");
-    fake.assert_greeted("Ada");
-    assert_eq!(fake.greeted(), vec!["Ada".to_owned()]);
-    Ok(())
-}
-
-#[test]
-#[should_panic(expected = "wasn't greeted")]
-fn the_fake_fails_on_a_missing_call() {
-    PackageTemplateFake::default().assert_greeted("Ada");
-}
-
-#[test]
-#[should_panic(expected = "PACKAGE_TEMPLATE_REPEAT")]
-fn an_out_of_range_setting_stops_the_app() {
-    let _ = testing_for_rust_laravel::app::configure(env!("CARGO_MANIFEST_DIR"), PackageTemplateServiceProvider)
-        .with_envs([("PACKAGE_TEMPLATE_REPEAT", "9")])
-        .create();
 }

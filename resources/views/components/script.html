@@ -1,0 +1,7 @@
+{#
+    The Plausible tracking-script tag. Plausible::script() and the plausible_script() template
+    function both render this view (only when a domain is known), so a copy at
+    resources/views/vendor/plausible/components/script.html customises every one.
+    Variables: domain (the data-domain) and src (PLAUSIBLE_SCRIPT_SRC).
+#}
+<script defer data-domain="{{ domain }}" src="{{ src }}"></script>

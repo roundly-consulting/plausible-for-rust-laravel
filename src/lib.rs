@@ -1,39 +1,73 @@
-//! Package Template for Laravel Rust.
+//! Plausible Analytics for Laravel Rust: the Stats API (v1 and v2, with a fluent, cacheable
+//! query builder), the Events API (server-side pageviews and custom events, queued or not,
+//! with revenue), the Sites API (sites, goals, shared links), the tracking-script tag, a
+//! health check, client-side rate limits, and a recording fake.
 //!
 //! The public API comes in three layers that run the same code:
 //!
-//! - [`package_template()`]: the facade stand-in, resolving the [`PackageTemplateApi`] contract
-//!   from the container (a test can swap in [`PackageTemplateFake`]);
-//! - [`PackageTemplateManager`]: the contract's implementation, for dependency injection;
+//! - [`plausible()`]: the facade stand-in, resolving the [`PlausibleApi`] contract from the
+//!   container (a test can swap in [`PlausibleFake`]); its handles are
+//!   [`stats()`](Stats), [`events()`](Events),
+//!   [`sites()`](Sites), [`goals()`](Goals) and
+//!   [`shared_links()`](SharedLinks);
+//! - [`PlausibleManager`]: the contract's implementation, for dependency injection;
 //! - [`actions`]: the use cases themselves.
 //!
-//! Register [`PackageTemplateServiceProvider`] in your application:
+//! Register [`PlausibleServiceProvider`] in your application:
 //!
 //! ```ignore
 //! Application::configure().with_providers(|providers| {
-//!     providers.add(package_template_for_rust_laravel::PackageTemplateServiceProvider);
+//!     providers.add(plausible_for_rust_laravel::PlausibleServiceProvider);
 //! });
 //! ```
 
 use laravel::container::Inject;
 
 pub mod actions;
+mod commands;
 mod config;
 mod contract;
+pub mod data;
+pub mod enums;
+mod error;
 mod fake;
+mod handles;
+mod jobs;
 mod manager;
+mod middleware;
+mod php;
 mod provider;
+mod query;
+mod trackable;
+mod transport;
 
-pub use config::PackageTemplateConfig;
-pub use contract::PackageTemplateApi;
-pub use fake::PackageTemplateFake;
-pub use manager::PackageTemplateManager;
-pub use provider::PackageTemplateServiceProvider;
+pub use commands::health;
+pub use config::{Blankable, Flag, PlausibleConfig};
+pub use contract::PlausibleApi;
+pub use error::PlausibleError;
+pub use fake::{PlausibleFake, RecordedQuery};
+pub use handles::{Events, Goals, PendingEvent, SharedLinks, Sites, Stats, default_site};
+pub use jobs::CaptureEventJob;
+pub use manager::PlausibleManager;
+pub use middleware::{remember_visitor, track_pageview, track_pageview_for};
+pub use provider::PlausibleServiceProvider;
+pub use query::PendingStatsQuery;
+pub use trackable::{TrackHook, Trackable, dispatch_plausible_event, track};
+pub use transport::MAX_BODY_BYTES;
 
-/// The translation namespace: `package-template::messages.greeting`.
-pub const NAMESPACE: &str = "package-template";
+/// The view namespace: `plausible::components.script`.
+pub const NAMESPACE: &str = "plausible";
 
 /// The package's API, as registered in the container: the manager, or a fake in tests.
-pub async fn package_template() -> laravel::Result<Inject<dyn PackageTemplateApi>> {
-    laravel::resolve::<dyn PackageTemplateApi>().await
+///
+/// # Errors
+///
+/// Outside an application, or when the provider isn't registered.
+pub async fn plausible() -> laravel::Result<Inject<dyn PlausibleApi>> {
+    if laravel::context::Context::current().is_none() {
+        return Err(laravel::Error::msg(
+            "Plausible needs a running Laravel application (a request, a command, a job or Application::scope).",
+        ));
+    }
+    laravel::resolve::<dyn PlausibleApi>().await
 }
