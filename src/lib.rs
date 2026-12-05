@@ -44,6 +44,8 @@ mod transport;
 pub use commands::health;
 pub use config::{Blankable, Flag, PlausibleConfig};
 pub use contract::PlausibleApi;
+/// Re-exported for the enums' `label()` and `options()`, so hosts need no enums line.
+pub use enums_for_rust_laravel::Helpers;
 pub use error::PlausibleError;
 pub use fake::{PlausibleFake, RecordedQuery};
 pub use handles::{Events, Goals, PendingEvent, SharedLinks, Sites, Stats, default_site};
@@ -62,12 +64,8 @@ pub const NAMESPACE: &str = "plausible";
 ///
 /// # Errors
 ///
-/// Outside an application, or when the provider isn't registered.
+/// [`NoApplication`](package_toolkit_for_rust_laravel::app::NoApplication) outside a running
+/// application, or the container's error when the provider isn't registered.
 pub async fn plausible() -> laravel::Result<Inject<dyn PlausibleApi>> {
-    if laravel::context::Context::current().is_none() {
-        return Err(laravel::Error::msg(
-            "Plausible needs a running Laravel application (a request, a command, a job or Application::scope).",
-        ));
-    }
-    laravel::resolve::<dyn PlausibleApi>().await
+    package_toolkit_for_rust_laravel::app::resolve::<dyn PlausibleApi>().await
 }
