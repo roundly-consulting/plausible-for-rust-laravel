@@ -30,19 +30,27 @@ Requires Rust 1.99 and Laravel Rust 0.2.
 
 ```bash
 cargo add plausible-for-rust-laravel
+cargo add http-client-rate-limits-for-rust-laravel   # its provider paces the API calls
+cargo add money-for-rust-laravel   # only for revenue amounts
 ```
+
+The crate's `sqlite`, `postgres` and `mysql` features are for its standalone builds, tests and
+docs.rs only: your app's own `laravel-rust` driver feature (`database-postgres`, `database-mysql` or
+`database-sqlite`) completes the build.
 
 Set `PLAUSIBLE_URL` (e.g. `https://plausible.io`), `PLAUSIBLE_API_KEY` and `PLAUSIBLE_SITE`.
 
 ## Usage
 
-Register the provider, then use the package through its helper:
+Register the providers, then use the package through its helper:
 
 ```rust
+use http_client_rate_limits_for_rust_laravel::HttpClientRateLimitsServiceProvider;
 use plausible_for_rust_laravel::enums::{Metric, Property};
 use plausible_for_rust_laravel::{PlausibleServiceProvider, plausible};
 
 Application::configure().with_providers(|providers| {
+    providers.add(HttpClientRateLimitsServiceProvider); // the API rate limits run on it
     providers.add(PlausibleServiceProvider);
 });
 
