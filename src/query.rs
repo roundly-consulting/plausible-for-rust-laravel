@@ -135,9 +135,9 @@ impl<'a> PendingStatsQuery<'a> {
     /// Yesterday.
     #[must_use]
     pub fn yesterday(self) -> Self {
-        let yesterday = laravel::time::today()
+        let yesterday = crate::config::today()
             .yesterday()
-            .unwrap_or_else(|_| laravel::time::today());
+            .unwrap_or_else(|_| crate::config::today());
         self.between(yesterday, yesterday)
     }
 
@@ -174,7 +174,7 @@ impl<'a> PendingStatsQuery<'a> {
     /// The previous calendar month.
     #[must_use]
     pub fn last_month(self) -> Self {
-        let first = laravel::time::today().first_of_month();
+        let first = crate::config::today().first_of_month();
         let start = first.checked_sub(laravel::time::Span::new().months(1)).unwrap_or(first);
         self.between(start, start.last_of_month())
     }
@@ -210,7 +210,7 @@ impl<'a> PendingStatsQuery<'a> {
     /// A custom range from `start` through today.
     #[must_use]
     pub fn since(self, start: Date) -> Self {
-        self.between(start, laravel::time::today())
+        self.between(start, crate::config::today())
     }
 
     /// Compare with the previous period (v1 aggregate).

@@ -43,7 +43,7 @@ impl V1Range<'_> {
         if self.start.is_none() && self.period != Period::Year.as_str() {
             return None;
         }
-        let today = laravel::time::today();
+        let today = crate::config::today();
         let Some(start) = self.start else {
             return Some(format!("{},{today}", today.first_of_year()));
         };

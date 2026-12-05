@@ -34,7 +34,14 @@ impl ServiceProvider for PlausibleServiceProvider {
     }
 
     async fn boot(&self, app: &Container) -> laravel::Result<()> {
-        let throttled = app.config().section::<PlausibleConfig>().throttled_surfaces();
+        let config = app.config().section::<PlausibleConfig>().clone();
+        if config.time_zone().is_none() {
+            return Err(laravel::Error::msg(format!(
+                "APP_TIMEZONE must name an IANA time zone such as UTC or Europe/Bratislava, got [{}]",
+                config.app_timezone.trim()
+            )));
+        }
+        let throttled = config.throttled_surfaces();
         if !throttled.is_empty() && app.resolve::<dyn RateLimitsApi>().await.is_err() {
             return Err(laravel::Error::msg(format!(
                 "plausible rate limits ({}) need HttpClientRateLimitsServiceProvider: register it, or turn the limits \

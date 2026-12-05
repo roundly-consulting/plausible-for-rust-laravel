@@ -7,6 +7,8 @@ use std::str::FromStr;
 use http_client_rate_limits_for_rust_laravel::Timespan;
 use laravel::config::Section;
 use laravel::context::Context;
+use laravel::time::civil::Date;
+use laravel::time::tz::TimeZone;
 use package_toolkit_for_rust_laravel::config::Secret;
 
 /// The `plausible` settings. Blank values (`KEY=`, or only whitespace) mean "not set" and take
@@ -144,6 +146,12 @@ pub struct PlausibleConfig {
     /// `https://plausible.io/js/script.js`).
     #[env("PLAUSIBLE_SCRIPT_SRC")]
     pub script_src: Option<String>,
+
+    /// The application's time zone (`APP_TIMEZONE`, the PHP `app.timezone`; default `UTC`): the
+    /// day "today", "yesterday", "this year" and open custom ranges end on. Laravel Rust keeps no
+    /// application zone, so the crate reads the variable itself; an unknown zone stops the boot.
+    #[env("APP_TIMEZONE", default = "UTC")]
+    pub app_timezone: String,
 }
 
 /// The three API surfaces, each with its own rate-limit bucket.
@@ -236,6 +244,16 @@ impl PlausibleConfig {
     /// The tracking script's URL.
     pub fn script_src(&self) -> &str {
         present(self.script_src.as_deref()).unwrap_or("https://plausible.io/js/script.js")
+    }
+
+    /// The application's time zone: `UTC` when blank, `None` when the name is no IANA zone (the
+    /// boot refuses that).
+    pub fn time_zone(&self) -> Option<TimeZone> {
+        let name = self.app_timezone.trim();
+        if name.is_empty() {
+            return Some(TimeZone::UTC);
+        }
+        TimeZone::get(name).ok()
     }
 
     /// The surfaces whose rate limiting is on, as the PHP `about` line lists them.
@@ -499,4 +517,14 @@ mod tests {
         assert_eq!(Blankable(Some(Flag(true))).to_string(), "true");
         assert_eq!(Blankable::<Flag>(None).to_string(), "");
     }
+}
+
+/// Today in the application's time zone (the PHP `today()`, which Carbon takes in `app.timezone`).
+///
+/// # Panics
+///
+/// Outside a running application, as `laravel::now()` does.
+pub(crate) fn today() -> Date {
+    let zone = PlausibleConfig::current().time_zone().unwrap_or(TimeZone::UTC);
+    laravel::now().with_time_zone(zone).date()
 }
