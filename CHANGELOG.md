@@ -17,3 +17,7 @@ All notable changes to `plausible-for-rust-laravel` are documented in this file.
 - The `track_pageview` middleware, `Trackable` models, the tracking-script view and
   `plausible_script()` template function, the `plausible:health` command, and `PlausibleFake`.
 
+### Fixed
+
+- Timeseries dates without an offset are read in the application's time zone (`APP_TIMEZONE`),
+  as the PHP twin's `Carbon::parse` reads them, not in UTC.

@@ -7,6 +7,7 @@ use serde::de::DeserializeOwned;
 use serde_json::{Map, Value};
 
 use crate::PlausibleError;
+use crate::config::PlausibleConfig;
 
 /// A Plausible response: the status, headers and (bounded) body, as the PHP twin returns the raw
 /// `Response` of `aggregate()`, `timeseries()`, `breakdown()` and `capture()`.
@@ -213,7 +214,7 @@ impl AggregateResult {
 /// One point of a timeseries.
 #[derive(Debug, Clone, PartialEq)]
 pub struct TimeseriesPoint {
-    /// The bucket's date (midnight UTC for a day or month).
+    /// The bucket's date (midnight in the application's time zone for a day or month).
     pub date: Timestamp,
     /// The metrics, `date` excluded.
     pub metrics: Map<String, Value>,
@@ -236,19 +237,21 @@ pub struct TimeseriesResult {
 
 impl TimeseriesResult {
     /// The result of a response. A row without a `date` is dated now, as PHP's
-    /// `Carbon::parse('now')` dates it.
+    /// `Carbon::parse('now')` dates it. A date or date-time without an offset is read in the
+    /// application's time zone (`APP_TIMEZONE`), as Carbon reads it in `app.timezone`.
     ///
     /// # Errors
     ///
     /// [`PlausibleError::InvalidResponse`] for a `date` that isn't a date (PHP's Carbon throws).
     pub fn from_response(response: ApiResponse) -> Result<Self, PlausibleError> {
+        let zone = PlausibleConfig::current().time_zone().unwrap_or(tz::TimeZone::UTC);
         let mut points = Vec::new();
         for row in list(response.json_key("results")) {
             let Value::Object(mut metrics) = row else {
                 continue;
             };
             let date = match metrics.shift_remove("date") {
-                Some(Value::String(date)) => parse_date(&date)?,
+                Some(Value::String(date)) => parse_date(&date, &zone)?,
                 _ => laravel::now().timestamp(),
             };
             points.push(TimeseriesPoint { date, metrics });
@@ -267,27 +270,27 @@ impl TimeseriesResult {
     }
 }
 
-// Carbon::parse in UTC: a date, a date-time, or an instant with an offset.
-fn parse_date(value: &str) -> Result<Timestamp, PlausibleError> {
+// Carbon::parse in the app's zone: a date, a date-time, or an instant with an offset.
+fn parse_date(value: &str, zone: &tz::TimeZone) -> Result<Timestamp, PlausibleError> {
     let trimmed = value.trim();
     if let Ok(instant) = trimmed.parse::<Timestamp>() {
         return Ok(instant);
     }
     if let Ok(moment) = trimmed.parse::<civil::DateTime>() {
         return moment
-            .to_zoned_datetime(tz::TimeZone::UTC)
+            .to_zoned_datetime(zone.clone())
             .map(|zoned| zoned.timestamp())
             .map_err(|error| invalid_date(value, &error));
     }
     if let Ok(date) = trimmed.parse::<civil::Date>() {
         return date
-            .to_zoned_datetime(tz::TimeZone::UTC)
+            .to_zoned_datetime(zone.clone())
             .map(|zoned| zoned.timestamp())
             .map_err(|error| invalid_date(value, &error));
     }
     if let Ok(month) = civil::Date::strptime("%Y-%m-%d", format!("{trimmed}-01")) {
         return month
-            .to_zoned_datetime(tz::TimeZone::UTC)
+            .to_zoned_datetime(zone.clone())
             .map(|zoned| zoned.timestamp())
             .map_err(|error| invalid_date(value, &error));
     }
