@@ -23,3 +23,7 @@ All notable changes to `plausible-for-rust-laravel` are documented in this file.
   as the PHP twin's `Carbon::parse` reads them, not in UTC.
 - A JSON list (or object) given to `where_`/`or_where`/`Filter::condition` is the filter's value
   list, as PHP's `array_values` makes it, not a one-item list holding the list.
+- `PlausibleFake` refuses an all-time v1 query or an unsupported timeseries interval before it
+  records it, as PHP refuses the request when it's built.
+- `PlausibleFake::capture_many_queued` stays offline: its batch jobs send nothing while the fake is
+  bound, as the PHP fake's faked HTTP client keeps them offline.

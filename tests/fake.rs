@@ -121,13 +121,13 @@ async fn the_fake_records_every_call(app: Application) -> laravel::Result<()> {
     fake.assert_queried(Some(
         &|query| matches!(query, RecordedQuery::Aggregate(request) if request.period == "7d"),
     ));
-    // A request PHP would reject still fails, after it is recorded.
+    // A request PHP would reject fails, and is not recorded (PHP refuses it when it's built).
     let invalid = TimeseriesRequest::new("a.test").interval(Interval::Hour);
     assert!(matches!(
         api.stats().timeseries(&invalid).await,
         Err(PlausibleError::TimeseriesInterval { .. })
     ));
-    assert_eq!(fake.queries().len(), 6);
+    assert_eq!(fake.queries().len(), 5);
 
     // Events still need a visitor.
     let anonymous = api.events();

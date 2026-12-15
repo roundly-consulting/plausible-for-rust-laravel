@@ -134,17 +134,21 @@ async fn pageviews_queue_by_default_with_the_visitor(app: Application) -> larave
 
 #[laravel::test(app = common::create)]
 async fn the_job_sends_through_the_real_client(app: Application) -> laravel::Result<()> {
-    // A swapped-in fake is not used by the job, as in the PHP twin.
-    let fake = swap(&app);
     let http = client::fake().with("*", client::response().status(202));
     let request = CaptureEventRequest::new("a.test", "https://a.test/").name("Signup");
-    queue::dispatch_sync(CaptureEventJob::new(request, Visitor::new("Agent", "9.9.9.9"))).await?;
-    fake.assert_nothing_captured();
+    queue::dispatch_sync(CaptureEventJob::new(request.clone(), Visitor::new("Agent", "9.9.9.9"))).await?;
     http.assert_sent(|sent| {
         sent.url() == "https://plausible.test/api/event"
             && sent.header("User-Agent") == Some("Agent")
             && sent.header("X-Forwarded-For") == Some("9.9.9.9")
     });
+
+    // A swapped-in fake is not used by the job, as in the PHP twin, and keeps it offline, as the
+    // PHP fake's faked HTTP client does.
+    let fake = swap(&app);
+    queue::dispatch_sync(CaptureEventJob::new(request, Visitor::new("Agent", "9.9.9.9"))).await?;
+    fake.assert_nothing_captured();
+    http.assert_sent_count(1);
     Ok(())
 }
 

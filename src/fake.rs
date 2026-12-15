@@ -59,7 +59,8 @@ struct Recorded {
 /// Reads answer `{"results": []}` (`200`), site creation answers the requested site, and
 /// deletions answer `true`; nothing is sent and nothing is rate limited. A capture still needs
 /// a visitor, as in production. `capture_many_queued` records each event and dispatches the
-/// batch for real (pair it with `queue::fake()`). The tracking script renders for real.
+/// batch for real; its jobs send nothing while the fake is bound (assert the batch with
+/// `queue::fake()`). The tracking script renders for real.
 #[derive(Debug, Default)]
 pub struct PlausibleFake {
     recorded: Mutex<Recorded>,
@@ -395,20 +396,23 @@ impl PlausibleApi for PlausibleFake {
     }
 
     async fn aggregate(&self, request: &AggregateRequest) -> Result<ApiResponse, PlausibleError> {
-        self.record(|recorded| recorded.queries.push(RecordedQuery::Aggregate(request.clone())));
+        // PHP refuses the request in its constructor, before the fake sees it.
         request.to_query()?;
+        self.record(|recorded| recorded.queries.push(RecordedQuery::Aggregate(request.clone())));
         Ok(canned())
     }
 
     async fn timeseries(&self, request: &TimeseriesRequest) -> Result<ApiResponse, PlausibleError> {
-        self.record(|recorded| recorded.queries.push(RecordedQuery::Timeseries(request.clone())));
+        // PHP refuses the request in its constructor, before the fake sees it.
         request.to_query()?;
+        self.record(|recorded| recorded.queries.push(RecordedQuery::Timeseries(request.clone())));
         Ok(canned())
     }
 
     async fn breakdown(&self, request: &BreakdownRequest) -> Result<ApiResponse, PlausibleError> {
-        self.record(|recorded| recorded.queries.push(RecordedQuery::Breakdown(request.clone())));
+        // PHP refuses the request in its constructor, before the fake sees it.
         request.to_query()?;
+        self.record(|recorded| recorded.queries.push(RecordedQuery::Breakdown(request.clone())));
         Ok(canned())
     }
 
@@ -489,6 +493,10 @@ impl PlausibleApi for PlausibleFake {
     async fn create_shared_link(&self, request: &CreateSharedLinkRequest) -> Result<SharedLinkResult, PlausibleError> {
         self.record(|recorded| recorded.shared_links_created.push(request.clone()));
         Ok(SharedLinkResult::from_response(&canned()))
+    }
+
+    fn is_offline(&self) -> bool {
+        true
     }
 
     fn script(&self, domain: Option<&str>) -> Result<String, PlausibleError> {

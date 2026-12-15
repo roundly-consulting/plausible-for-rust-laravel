@@ -87,4 +87,12 @@ pub trait PlausibleApi: Send + Sync {
 
     /// The configuration and the API key, checked without raising.
     async fn health(&self, site: Option<&str>) -> HealthResult;
+
+    /// Whether this API is offline (the fake), so a [`CaptureEventJob`](crate::CaptureEventJob)
+    /// that runs while it is bound sends nothing: the PHP fake fakes the HTTP client for the
+    /// Plausible URL, so its batch jobs stay offline too.
+    #[doc(hidden)]
+    fn is_offline(&self) -> bool {
+        false
+    }
 }

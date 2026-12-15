@@ -48,6 +48,56 @@ async fn f1_timeseries_dates_without_a_zone_are_the_application_zones(app: Appli
     Ok(())
 }
 
+laravel::db::migrations!(fn queue_migrations = "tests/queue_migrations");
+
+// The batch tables, so the sync queue runs the batch for real.
+fn create_with_database() -> Application {
+    common::configure()
+        .with_envs([("DB_CONNECTION", "sqlite"), ("DATABASE_URL", "sqlite::memory:")])
+        .with_migrations(queue_migrations())
+        .refresh_database()
+        .create()
+}
+
+// #2: the fake's batch stays offline even when the queue runs its jobs.
+#[laravel::test(app = create_with_database)]
+async fn f2_the_fakes_batch_sends_nothing_on_a_running_queue(app: Application) -> laravel::Result<()> {
+    let fake = Arc::new(PlausibleFake::new());
+    app.swap_as(Arc::clone(&fake) as Arc<dyn PlausibleApi>);
+    let http = client::fake().with("*", json!({}));
+    let api = plausible().await?;
+    api.events()
+        .set_visitor("Agent", "1.2.3.4")
+        .capture_many_queued([
+            CaptureEventRequest::new("a.test", "https://a.test/1"),
+            CaptureEventRequest::new("a.test", "https://a.test/2"),
+        ])
+        .await?;
+    fake.assert_event_captured_count(2);
+    http.assert_nothing_sent();
+    Ok(())
+}
+
+// #3: a request PHP refuses in its constructor never reaches the fake's record.
+#[laravel::test(app = common::create)]
+async fn f3_the_fake_records_no_query_it_refuses(app: Application) -> laravel::Result<()> {
+    let fake = Arc::new(PlausibleFake::new());
+    app.swap_as(Arc::clone(&fake) as Arc<dyn PlausibleApi>);
+    let api = plausible().await?;
+    assert!(matches!(
+        api.stats().for_site("a.test").all_time().aggregate().await,
+        Err(PlausibleError::AllTimeOnV1)
+    ));
+    assert!(matches!(
+        api.stats()
+            .timeseries(&TimeseriesRequest::new("a.test").interval(Interval::Hour))
+            .await,
+        Err(PlausibleError::TimeseriesInterval { .. })
+    ));
+    assert!(fake.queries().is_empty(), "{:?}", fake.queries());
+    fake.assert_nothing_queried();
+    Ok(())
+}
 
 // #4: a JSON list of values is the value list, as PHP's `is_array($v) ? array_values($v) : [$v]`.
 #[test]
