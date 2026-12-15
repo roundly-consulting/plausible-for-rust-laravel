@@ -28,7 +28,8 @@ pub enum Filter {
 }
 
 impl Filter {
-    /// `[operator, dimension, values]`. A single value becomes a one-item list.
+    /// `[operator, dimension, values]`. A single value becomes a one-item list; a JSON list (or
+    /// object) gives its items.
     pub fn condition(operator: impl AsRef<str>, dimension: impl AsRef<str>, values: impl FilterValues) -> Self {
         Self::Condition {
             operator: operator.as_ref().to_owned(),
@@ -123,7 +124,19 @@ macro_rules! single_values {
     )*};
 }
 
-single_values!(&str, String, i32, i64, u32, u64, bool, Value);
+single_values!(&str, String, i32, i64, u32, u64, bool);
+
+/// PHP's `is_array($v) ? array_values($v) : [$v]`: a list is its items, an object its values in
+/// order, anything else a one-item list.
+impl FilterValues for Value {
+    fn into_values(self) -> Vec<Value> {
+        match self {
+            Value::Array(items) => items,
+            Value::Object(map) => map.into_iter().map(|(_, value)| value).collect(),
+            other => vec![other],
+        }
+    }
+}
 
 impl<T: Into<Value>> FilterValues for Vec<T> {
     fn into_values(self) -> Vec<Value> {

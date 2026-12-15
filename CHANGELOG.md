@@ -21,3 +21,5 @@ All notable changes to `plausible-for-rust-laravel` are documented in this file.
 
 - Timeseries dates without an offset are read in the application's time zone (`APP_TIMEZONE`),
   as the PHP twin's `Carbon::parse` reads them, not in UTC.
+- A JSON list (or object) given to `where_`/`or_where`/`Filter::condition` is the filter's value
+  list, as PHP's `array_values` makes it, not a one-item list holding the list.

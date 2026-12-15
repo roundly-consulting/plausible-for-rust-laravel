@@ -48,3 +48,14 @@ async fn f1_timeseries_dates_without_a_zone_are_the_application_zones(app: Appli
     Ok(())
 }
 
+
+// #4: a JSON list of values is the value list, as PHP's `is_array($v) ? array_values($v) : [$v]`.
+#[test]
+fn f4_a_json_list_filter_value_is_the_list() {
+    let list = Filter::condition("is", "visit:browser", json!(["Chrome", "Firefox"]));
+    assert_eq!(list.to_json(), json!(["is", "visit:browser", ["Chrome", "Firefox"]]));
+    let map = Filter::condition("is", "visit:city", json!({"a": 1, "b": 2}));
+    assert_eq!(map.to_json(), json!(["is", "visit:city", [1, 2]]));
+    let scalar = Filter::condition("is", "visit:browser", json!("Chrome"));
+    assert_eq!(scalar.to_json(), json!(["is", "visit:browser", ["Chrome"]]));
+}
