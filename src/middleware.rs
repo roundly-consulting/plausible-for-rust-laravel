@@ -29,7 +29,7 @@ pub async fn track_pageview_for(request: Request, next: Next, site: String) -> R
 /// Remembers the request's visitor (user agent and IP address) for the rest of the request, so
 /// a [`Trackable`](crate::Trackable) model saved while handling it is captured as that
 /// visitor, as the PHP twin reads the current request. Without it (and on queue workers and
-/// in commands) models capture as `PLAUSIBLE_TRACKING_USER_AGENT` / `_IP_ADDRESS`.
+/// in commands) models capture as `PLAUSIBLE_TRACKING_USER_AGENT` / `PLAUSIBLE_TRACKING_IP`.
 #[middleware]
 pub async fn remember_visitor(request: Request, next: Next) -> Response {
     let visitor = Visitor::from_request(&request);

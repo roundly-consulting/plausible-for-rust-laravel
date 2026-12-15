@@ -35,7 +35,7 @@ impl TrackHook {
 /// Each event goes out once the surrounding transaction commits (at once outside one): a
 /// rolled-back write is never tracked. Nothing is sent without a site. The visitor is the
 /// request's (with the [`remember_visitor`](crate::remember_visitor) middleware), else
-/// `PLAUSIBLE_TRACKING_USER_AGENT` / `PLAUSIBLE_TRACKING_IP_ADDRESS`. Events are queued unless
+/// `PLAUSIBLE_TRACKING_USER_AGENT` / `PLAUSIBLE_TRACKING_IP`. Events are queued unless
 /// `PLAUSIBLE_TRACKING_QUEUE=false`.
 pub trait Trackable: Model {
     /// The writes to track and their event names: `&[(TrackHook::Created, "Order Placed")]`.
