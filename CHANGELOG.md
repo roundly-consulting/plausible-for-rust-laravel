@@ -17,6 +17,10 @@ All notable changes to `plausible-for-rust-laravel` are documented in this file.
 - The `track_pageview` middleware, `Trackable` models, the tracking-script view and
   `plausible_script()` template function, the `plausible:health` command, and `PlausibleFake`.
 
+### Changed
+
+- Builds on Laravel Rust 0.3 (`laravel-rust = "0.3"`).
+
 ### Fixed
 
 - Timeseries dates without an offset are read in the application's time zone (`APP_TIMEZONE`),
