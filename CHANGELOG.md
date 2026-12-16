@@ -4,7 +4,7 @@ All notable changes to `plausible-for-rust-laravel` are documented in this file.
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
-## Unreleased
+## 0.1.0 - 2026-12-16
 
 - The Stats API: realtime visitors, aggregates, timeseries and breakdowns (v1) and queries (v2),
   typed results, and a fluent query builder with period shortcuts, `where`/`or_where` filters,
