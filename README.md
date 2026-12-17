@@ -26,7 +26,7 @@ links, and render the tracking script, all paced by client-side rate limits.
 
 ## Installation
 
-Requires Rust 1.99 and Laravel Rust 0.3.
+Requires Rust 1.99 and Laravel Rust 0.4.
 
 ```bash
 cargo add plausible-for-rust-laravel

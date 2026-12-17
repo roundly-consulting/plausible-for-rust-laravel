@@ -1,6 +1,6 @@
 [package]
 name = "plausible-for-rust-laravel"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 rust-version = "1.99"
 description = "Plausible Analytics for Laravel Rust: the Stats (v1 + v2), Events and Sites APIs with typed results, server-side pageview and model tracking, client-side rate limiting, the tracking script and a test fake."
@@ -27,11 +27,11 @@ mysql = ["laravel-rust/database-mysql", "package-toolkit-for-rust-laravel/mysql"
 features = ["sqlite"]
 
 [dependencies]
-laravel-rust = { version = "0.3", default-features = false, features = ["database", "minijinja"] }
-package-toolkit-for-rust-laravel = { version = "0.1", features = ["database"] }
-enums-for-rust-laravel = { version = "0.1" }
-money-for-rust-laravel = { version = "0.1" }
-http-client-rate-limits-for-rust-laravel = { version = "0.1" }
+laravel-rust = { version = "0.4", default-features = false, features = ["database", "minijinja"] }
+package-toolkit-for-rust-laravel = { version = "0.2", features = ["database"] }
+enums-for-rust-laravel = { version = "0.2" }
+money-for-rust-laravel = { version = "0.2" }
+http-client-rate-limits-for-rust-laravel = { version = "0.2" }
 bytes = "1"
 futures-util = "0.3"
 hex = "0.4"
@@ -43,8 +43,8 @@ thiserror = "2"
 tokio = { version = "1", features = ["time", "rt"] }
 
 [dev-dependencies]
-laravel-rust = { version = "0.3", default-features = false, features = ["database-sqlite", "minijinja"] }
-testing-for-rust-laravel = { version = "0.1" }
+laravel-rust = { version = "0.4", default-features = false, features = ["database-sqlite", "minijinja"] }
+testing-for-rust-laravel = { version = "0.2" }
 tokio = { version = "1", features = ["macros", "rt-multi-thread", "time", "net", "io-util"] }
 
 [lints.rust]
